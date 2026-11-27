@@ -1,18 +1,13 @@
 from django.db import connection
-from django.db.models import Prefetch
 from django.http import JsonResponse
 from django.shortcuts import render
 
-from apps.academics.models import ExamLevel, Subject
+from apps.academics.models import ExamLevel
 from apps.subscriptions.models import SubscriptionPlan
 
 
 def home(request):
-    levels = list(
-        ExamLevel.objects.filter(is_active=True).prefetch_related(
-            Prefetch("subjects", queryset=Subject.objects.filter(is_active=True), to_attr="active_subjects")
-        )
-    )
+    levels = list(ExamLevel.objects.filter(is_active=True))
     plans = SubscriptionPlan.objects.filter(is_active=True, level__is_active=True).select_related("level")
     return render(request, "core/home.html", {"levels": levels, "plans": plans})
 

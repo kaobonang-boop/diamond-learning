@@ -89,13 +89,6 @@
       </div>
       <div>
         <p>{{ level.description }}</p>
-        {% if level.active_subjects %}
-          <ul class="chips" aria-label="{{ level.code }} subjects">
-            {% for subject in level.active_subjects %}<li class="chip">{{ subject.name }}</li>{% endfor %}
-          </ul>
-        {% else %}
-          <p class="muted">The {{ level.code }} subject list is being prepared.</p>
-        {% endif %}
         <a class="textlink textlink--dark" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}">{% if user.is_authenticated %}Open the library{% else %}Register for {{ level.code }}{% endif %}&nbsp; →</a>
       </div>
     </article>

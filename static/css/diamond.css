@@ -429,3 +429,10 @@ button.textlink{background:none;border:0;padding:0;font:inherit;cursor:pointer;c
 .pw-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .nav .home-link{display:inline-flex;align-items:center;gap:7px}
 .nav .home-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:14px 0 34px}
+.subject-tile{background:#fff;border:1px solid var(--line-2);padding:18px 20px;display:flex;flex-direction:column;gap:6px;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.subject-tile span{font:500 18px/1.25 var(--serif);color:var(--ink)}
+.subject-tile small{font-size:12px;color:var(--muted)}
+.subject-tile:hover,.subject-tile.is-active{border-color:var(--blue);box-shadow:0 12px 26px #10243b12;transform:translateY(-3px)}
+.subject-tile.is-active{background:#f3f9fd}

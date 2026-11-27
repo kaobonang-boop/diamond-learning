@@ -4,7 +4,7 @@ from urllib.parse import quote
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -42,6 +42,8 @@ def library(request):
         return redirect("core:home")
     base = _visible(user)
     subjects = Subject.objects.filter(is_active=True, **({"level": level} if level else {})).order_by("name")
+    counts = dict(base.values_list("subject_id").annotate(n=Count("pk")))
+    subject_cards = [{"subject": s, "count": counts.get(s.pk, 0)} for s in subjects]
     q = request.GET.get("q", "").strip()
     subject, year, paper, rtype = (request.GET.get(k, "") for k in ("subject", "year", "paper", "type"))
     sort = request.GET.get("sort", "newest")
@@ -66,7 +68,7 @@ def library(request):
     params = request.GET.copy()
     params.pop("page", None)
     ctx = {
-        "level": level, "page": page, "subjects": subjects, "subscribed": subscribed,
+        "level": level, "page": page, "subjects": subjects, "subject_cards": subject_cards, "subscribed": subscribed,
         "years": AcademicYear.objects.filter(resources__in=base).distinct().order_by("-year"),
         "types": ResourceType.objects.filter(resources__in=base).distinct(),
         "paper_numbers": sorted(set(base.exclude(paper=None).values_list("paper__number", flat=True))),

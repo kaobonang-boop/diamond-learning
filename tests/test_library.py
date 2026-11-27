@@ -137,3 +137,14 @@ class StorageTests(DiamondTestCase):
         self.assertTrue(os.path.exists(path))
         r.delete()
         self.assertFalse(os.path.exists(path))
+
+
+class SubjectVisibilityTests(DiamondTestCase):
+    def test_landing_hides_subjects_library_shows_them(self):
+        home = self.client.get(reverse("core:home"))
+        self.assertNotContains(home, "Design and Technology")
+        self.login(self.student)
+        lib = self.client.get(reverse("library:home"))
+        self.assertContains(lib, "subject-tile")
+        self.assertContains(lib, "Design and Technology")
+        self.assertNotContains(lib, "Additional Mathematics")  # BGCSE-only, must not appear for a JCE student
