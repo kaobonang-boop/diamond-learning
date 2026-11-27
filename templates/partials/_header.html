@@ -5,6 +5,7 @@
   </a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   <nav class="nav" id="site-nav" aria-label="Main">
+    <a class="home-link" href="{% url 'core:home' %}"{% if request.resolver_match.view_name == 'core:home' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Home</a>
     {% if user.is_authenticated and user.is_student %}
       <a href="{% url 'library:home' %}"{% if request.resolver_match.namespace == 'library' %} aria-current="page"{% endif %}>Library</a>
       <a href="{% url 'subscriptions:overview' %}"{% if request.resolver_match.namespace == 'subscriptions' or request.resolver_match.namespace == 'payments' %} aria-current="page"{% endif %}>Subscription</a>

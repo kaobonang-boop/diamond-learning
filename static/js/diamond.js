@@ -81,11 +81,36 @@
     });
   }
 
+  /* ---- show/hide on every password field (progressive enhancement) ---- */
+  function setupPasswordToggles() {
+    document.querySelectorAll('input[type="password"]').forEach(function (input) {
+      var wrap = document.createElement("span");
+      wrap.className = "pw-wrap";
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pw-toggle";
+      btn.textContent = "Show";
+      btn.setAttribute("aria-label", "Show password");
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function () {
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "Hide" : "Show";
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        btn.setAttribute("aria-pressed", show ? "true" : "false");
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
   root.classList.remove("no-js");
   root.classList.add("js");
   document.addEventListener("DOMContentLoaded", function () {
     setupHeader();
     setupConfirm();
+    setupPasswordToggles();
     setupAutoSubmit();
     setupBars();
     setupReveal();

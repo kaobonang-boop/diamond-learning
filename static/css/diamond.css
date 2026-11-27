@@ -421,3 +421,11 @@ button.textlink{background:none;border:0;padding:0;font:inherit;cursor:pointer;c
 .stat .num{font-size:34px}.stat p{margin-top:10px;font-size:13px}.stat .progress{margin-top:18px}
 .page-body>.card-title{margin-top:44px}
 .banner a{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:3px}.banner .textlink--dark{color:var(--sky)}
+
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-right:78px!important}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:9px 12px;font:700 11px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);cursor:pointer;border-radius:var(--radius)}
+.pw-toggle:hover{background:#eef6fb}
+.pw-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.nav .home-link{display:inline-flex;align-items:center;gap:7px}
+.nav .home-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
