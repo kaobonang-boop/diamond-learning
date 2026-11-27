@@ -34,8 +34,8 @@ class DiamondTestCase(TestCase):
         cls.period_end = cls.today + timedelta(days=45)
         for lvl in (cls.jce, cls.bgcse):
             ExaminationPeriod.objects.create(level=lvl, academic_year=cls.this_year, starts_on=cls.today, ends_on=cls.period_end)
-        cls.maths_jce = Subject.objects.create(level=cls.jce, name="Mathematics", slug="mathematics")
-        cls.maths_bgcse = Subject.objects.create(level=cls.bgcse, name="Mathematics", slug="mathematics")
+        cls.maths_jce, _ = Subject.objects.get_or_create(level=cls.jce, name="Mathematics", defaults={"slug": "mathematics"})
+        cls.maths_bgcse, _ = Subject.objects.get_or_create(level=cls.bgcse, name="Mathematics", defaults={"slug": "mathematics"})
         cls.jce_plan = SubscriptionPlan.objects.create(level=cls.jce, name="JCE monthly", price=50, months=1)
         cls.bgcse_plan = SubscriptionPlan.objects.create(level=cls.bgcse, name="BGCSE monthly", price=70, months=1)
         cls.student = cls.make_student("jce@example.com", cls.jce)
