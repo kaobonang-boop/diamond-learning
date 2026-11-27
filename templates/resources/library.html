@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ level.code|default:"Library" }} library · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="eyebrow">{% if level %}{{ level.code }} · {{ level.name }}{% else %}All levels{% endif %}</div>
+  <h1>Your library</h1>
+</section>
+<div class="page-body">
+  {% if not subscribed and level %}
+    <div class="banner banner--warn"><p>Resources marked <strong>Free</strong> are open to you. <a href="{% url 'subscriptions:overview' %}">Subscribe</a> for the rest of the {{ level.code }} library.</p></div>
+  {% endif %}
+  <form class="filter-bar" method="get" data-autosubmit>
+    <input type="search" name="q" value="{{ f.q }}" placeholder="Search by title or subject" aria-label="Search">
+    <select name="subject" aria-label="Subject"><option value="">All subjects</option>{% for s in subjects %}<option value="{{ s.pk }}" {% if f.subject == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+    <select name="year" aria-label="Year"><option value="">All years</option>{% for y in years %}<option value="{{ y.year }}" {% if f.year == y.year|stringformat:'s' %}selected{% endif %}>{{ y.year }}</option>{% endfor %}</select>
+    <select name="paper" aria-label="Paper"><option value="">Any paper</option>{% for n in paper_numbers %}<option value="{{ n }}" {% if f.paper == n|stringformat:'s' %}selected{% endif %}>Paper {{ n }}</option>{% endfor %}</select>
+    <select name="type" aria-label="Resource type"><option value="">All types</option>{% for t in types %}<option value="{{ t.code }}" {% if f.type == t.code %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>
+    <select name="sort" aria-label="Sort"><option value="newest" {% if f.sort == 'newest' %}selected{% endif %}>Newest</option><option value="oldest" {% if f.sort == 'oldest' %}selected{% endif %}>Oldest</option><option value="title" {% if f.sort == 'title' %}selected{% endif %}>Title</option></select>
+    <button class="button button--small" type="submit">Apply</button>
+  </form>
+  <p class="result-meta">{{ total }} resource{{ total|pluralize }}{% if qs %} · <a href="{% url 'library:home' %}">Clear filters</a>{% endif %}</p>
+  {% if page.object_list %}
+    <div class="resource-list" data-stagger>{% for resource in page.object_list %}{% include "resources/_resource_row.html" %}{% endfor %}</div>
+    {% if page.paginator.num_pages > 1 %}
+      <nav class="pagination" aria-label="Pages">
+        {% if page.has_previous %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.previous_page_number }}">← Previous</a>{% endif %}
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.next_page_number }}">Next →</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty"><h3>{% if qs %}Nothing matches those filters{% else %}No resources have been published yet{% endif %}</h3><p>{% if qs %}Try removing a filter or searching for something broader.{% else %}Check back soon. New resources appear here as soon as they are published.{% endif %}</p></div>
+  {% endif %}
+</div>
+{% endblock %}

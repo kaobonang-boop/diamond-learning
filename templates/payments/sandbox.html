@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Sandbox payment{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="eyebrow">Sandbox · no real money</div><h1>Test payment</h1></section>
+<div class="page-body page-body--narrow">
+  <div class="banner banner--warn">This is the development payment page. It exists only when the sandbox is enabled.</div>
+  <p>{{ txn.subscription.plan.name }}: {{ txn.currency }} {{ txn.amount|floatformat:"-2" }}</p>
+  <form method="post" class="form-actions">{% csrf_token %}
+    <button class="button" name="outcome" value="pay" type="submit">Simulate successful payment</button>
+    <button class="button button--ghost" name="outcome" value="fail" type="submit">Simulate failure</button>
+  </form>
+</div>
+{% endblock %}

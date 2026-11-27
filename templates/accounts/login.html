@@ -1,0 +1,20 @@
+{% extends "accounts/_auth_base.html" %}
+{% block title %}Sign in · Diamond Learning{% endblock %}
+{% block side_title %}Welcome <em>back.</em>{% endblock %}
+{% block side_text %}Pick up where you left off: your saved resources and recently opened papers are waiting.{% endblock %}
+{% block card %}
+<h2>Sign in</h2>
+<p class="sub">Use the email address you registered with.</p>
+<form method="post" class="form" novalidate>
+  {% csrf_token %}
+  {% include "partials/_form_errors.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "partials/_field.html" with field=form.email %}
+  {% include "partials/_field.html" with field=form.password %}
+  <div class="form-actions"><button class="button" type="submit">Sign in <span aria-hidden="true">↗</span></button></div>
+</form>
+<div class="auth-links">
+  <a href="{% url 'accounts:password_reset' %}">Forgot your password?</a>
+  <span>New here? <a href="{% url 'accounts:register' %}">Create an account</a></span>
+</div>
+{% endblock %}

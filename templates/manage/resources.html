@@ -1,0 +1,13 @@
+{% extends "manage/_base.html" %}
+{% block mtitle %}Resources{% endblock %}
+{% block body %}
+<h1>Resources</h1>
+<form class="toolbar" method="get"><div class="field"><label for="q">Search</label><input id="q" type="search" name="q" value="{{ q }}"></div><button class="button button--small" type="submit">Search</button><a class="button button--navy button--small" href="{% url 'manage:resource_new' %}">Upload resource</a></form>
+<div class="table-wrap"><table class="table"><thead><tr><th>Title</th><th>Level</th><th>Type</th><th>Year</th><th>Status</th><th></th></tr></thead><tbody>
+{% for r in page %}<tr><td>{{ r.title }}</td><td>{{ r.subject.level.code }}</td><td>{{ r.resource_type.name }}</td><td>{{ r.year|default:"–" }}</td><td>{% if r.is_published %}<span class="badge badge--ok">Published</span>{% else %}<span class="badge badge--warn">Draft</span>{% endif %}{% if r.is_free %} <span class="badge badge--blue">Free</span>{% endif %}</td>
+<td class="text-right"><a href="{% url 'manage:resource_edit' r.pk %}">Edit</a> · <a href="{% url 'library:detail' r.pk %}">View</a>
+<form method="post" action="{% url 'manage:resource_delete' r.pk %}" class="inline-form" data-confirm="Delete this resource and its file permanently?">{% csrf_token %}<button class="textlink" type="submit">Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No resources yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "manage/_pager.html" %}
+{% endblock %}

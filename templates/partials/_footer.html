@@ -1,0 +1,45 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="{% static 'img/logo-small.png' %}" width="170" height="54" alt="Diamond Learning" loading="lazy">
+      <p>Botswana's examination resource platform for PSLE, JCE and BGCSE students. Pressure makes diamonds.</p>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        {% for level in footer_levels %}
+          <li><a href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}">{{ level.code }}: {{ level.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h4>Account</h4>
+      <ul>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'dashboard:home' %}">Dashboard</a></li>
+          <li><a href="{% url 'subscriptions:overview' %}">Subscription</a></li>
+          <li><a href="{% url 'accounts:profile' %}">Account settings</a></li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}">Sign in</a></li>
+          <li><a href="{% url 'accounts:register' %}">Create an account</a></li>
+          <li><a href="{% url 'accounts:password_reset' %}">Reset password</a></li>
+        {% endif %}
+      </ul>
+    </div>
+    <div>
+      <h4>Diamond Learning</h4>
+      <ul>
+        <li><a href="{% url 'core:home' %}#about">Our approach</a></li>
+        <li><a href="{% url 'core:home' %}#plans">Pricing</a></li>
+        <li><a href="{% url 'core:home' %}#faq">Questions</a></li>
+        {% if SUPPORT_EMAIL %}<li><a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <b>DIAMOND LEARNING</b>
+    <span>Independent platform. Not affiliated with the Botswana Examinations Council.</span>
+    <span>&copy; {% now "Y" %} Diamond Learning</span>
+  </div>
+</footer>

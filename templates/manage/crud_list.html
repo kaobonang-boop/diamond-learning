@@ -1,0 +1,11 @@
+{% extends "manage/_base.html" %}
+{% block mtitle %}{{ c.title }}{% endblock %}
+{% block body %}
+<h1>{{ c.title }}</h1>
+<div class="toolbar"><a class="button button--navy button--small" href="{% url 'manage:'|add:c.key|add:'_new' %}">Add</a></div>
+<div class="table-wrap"><table class="table"><thead><tr>{% for col in c.columns %}<th>{{ col|cut:"_"|title }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for obj, cells in rows %}<tr>{% for cell in cells %}<td>{{ cell }}</td>{% endfor %}<td class="text-right"><a href="{% url 'manage:'|add:c.key|add:'_edit' obj.pk %}">Edit</a>
+<form method="post" action="{% url 'manage:'|add:c.key|add:'_delete' obj.pk %}" class="inline-form" data-confirm="Delete this entry?">{% csrf_token %}<button class="textlink" type="submit">Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="{{ c.columns|length|add:1 }}" class="muted">Nothing here yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

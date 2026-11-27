@@ -1,0 +1,23 @@
+{% extends "accounts/_auth_base.html" %}
+{% block title %}Create your account · Diamond Learning{% endblock %}
+{% block side_title %}Start <em>preparing.</em>{% endblock %}
+{% block side_text %}Choose your examination level once. You will see only the resources that belong to it.{% endblock %}
+{% block card %}
+<h2>Create your account</h2>
+<p class="sub">It is free to register. Subscribing is only needed for full access.</p>
+<form method="post" class="form" novalidate>
+  {% csrf_token %}
+  {% include "partials/_form_errors.html" %}
+  {% include "partials/_field.html" with field=form.full_name %}
+  {% include "partials/_field.html" with field=form.email %}
+  <div class="form-row">
+    {% include "partials/_field.html" with field=form.level %}
+    {% include "partials/_field.html" with field=form.school_name %}
+  </div>
+  {% include "partials/_field.html" with field=form.password1 %}
+  {% include "partials/_field.html" with field=form.password2 %}
+  <p class="help">Your level can only be changed by an administrator or when you upgrade to the next level.</p>
+  <div class="form-actions"><button class="button" type="submit">Create account <span aria-hidden="true">↗</span></button></div>
+</form>
+<div class="auth-links"><span>Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></span></div>
+{% endblock %}

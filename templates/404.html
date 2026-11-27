@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Page not found · Diamond Learning{% endblock %}
+{% block content %}<section class="page-hero"><div class="eyebrow">404</div><h1>We could not find that page.</h1><p>It may have moved, or you may not have access to it.</p><div class="actions"><a class="button" href="{% url 'core:home' %}">Back to the homepage <span aria-hidden="true">↗</span></a></div></section>{% endblock %}

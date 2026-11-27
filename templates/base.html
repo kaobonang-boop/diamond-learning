@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Diamond Learning: Pressure Makes Diamonds{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Diamond Learning brings Botswana's PSLE, JCE and BGCSE examination papers, mark schemes and study resources together in one organised place.{% endblock %}">
+<meta name="theme-color" content="#07152d">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+<link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+<link rel="preload" href="{% static 'fonts/playfair-display-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/dm-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/diamond.css' %}">
+<script nonce="{{ csp_nonce }}">document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
+{% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"></div>
+{% include "partials/_header.html" %}
+{% include "partials/_messages.html" %}
+<main id="main">{% block content %}{% endblock %}</main>
+{% block footer %}{% include "partials/_footer.html" %}{% endblock %}
+<script src="{% static 'js/diamond.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+<article class="resource">
+  <div>
+    <div class="tags">
+      <span class="badge badge--blue">{{ resource.resource_type.name }}</span>
+      {% if resource.is_free %}<span class="badge badge--ok">Free</span>{% endif %}
+    </div>
+    <h3>{{ resource.title }}</h3>
+    <div class="meta">
+      <span><strong>{{ resource.subject.name }}</strong></span>
+      {% if resource.year %}<span>{{ resource.year }}</span>{% endif %}
+      {% if resource.paper %}<span>Paper {{ resource.paper.number }}</span>{% endif %}
+      <span>{{ resource.file_format }}{% if resource.file_size %} · {{ resource.file_size|filesizeformat }}{% endif %}</span>
+    </div>
+  </div>
+  <div class="resource-actions">
+    {% if resource.user_can_open is False %}
+      <a class="button button--ghost button--small" href="{% url 'library:detail' resource.pk %}">Locked</a>
+    {% else %}
+      <a class="button button--navy button--small" href="{% url 'library:detail' resource.pk %}">Open <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </div>
+</article>

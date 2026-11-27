@@ -1,0 +1,21 @@
+{% extends "manage/_base.html" %}
+{% block mtitle %}Dashboard{% endblock %}
+{% block body %}
+<h1>Dashboard</h1><p class="lead">Live figures from the database. Nothing here is estimated.</p>
+<div class="grid grid--4" data-stagger>
+  <div class="stat"><small class="label">Students</small><div class="num">{{ total_students }}</div><p class="muted">{{ new_week }} new this week</p></div>
+  <div class="stat"><small class="label">Active subscriptions</small><div class="num">{{ active_subs }}</div></div>
+  <div class="stat"><small class="label">Revenue, 30 days</small><div class="num">{{ CURRENCY }} {{ revenue_month|floatformat:"0" }}</div><p class="muted">All time {{ CURRENCY }} {{ revenue|floatformat:"0" }}</p></div>
+  <div class="stat"><small class="label">Resources</small><div class="num">{{ resources_published }}<small>of {{ resources_total }} published</small></div></div>
+</div>
+<div class="grid grid--2">
+  <div class="card"><h3>Students by level</h3><table class="table"><tbody>{% for l in by_level %}<tr><td>{{ l.code }}</td><td class="num">{{ l.n }}</td></tr>{% endfor %}</tbody></table></div>
+  <div class="card"><h3>Active subscriptions by level</h3><table class="table"><tbody>{% for l in active_by_level %}<tr><td>{{ l.code }}</td><td class="num">{{ l.n }}</td></tr>{% endfor %}</tbody></table></div>
+  <div class="card"><h3>Last 7 days</h3><table class="table"><tbody><tr><td>Resources opened</td><td class="num">{{ views_week }}</td></tr><tr><td>Downloads</td><td class="num">{{ downloads_week }}</td></tr><tr><td>Failed payments</td><td class="num">{{ failed_week }}</td></tr></tbody></table></div>
+  <div class="card"><h3>Most opened</h3>{% if popular %}<table class="table"><tbody>{% for r in popular %}<tr><td>{{ r.title }}</td><td class="num">{{ r.n }}</td></tr>{% endfor %}</tbody></table>{% else %}<p class="muted">Nothing has been opened yet.</p>{% endif %}</div>
+</div>
+<h2 class="card-title">Recent payments</h2>
+{% if recent_payments %}<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Student</th><th>Plan</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>
+{% for p in recent_payments %}<tr><td>{{ p.created_at|date:"j M Y H:i" }}</td><td>{{ p.user.email }}</td><td>{{ p.subscription.plan.name }}</td><td class="num">{{ p.currency }} {{ p.amount|floatformat:"-2" }}</td><td>{{ p.get_status_display }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">No payments yet.</p>{% endif %}
+{% endblock %}

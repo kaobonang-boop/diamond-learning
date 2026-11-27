@@ -1,0 +1,12 @@
+{% extends "manage/_base.html" %}
+{% block mtitle %}Students{% endblock %}
+{% block body %}
+<h1>Students</h1>
+<form class="toolbar" method="get"><div class="field"><label for="q">Search</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="Name, email or school"></div>
+<div class="field"><label for="lv">Level</label><select id="lv" name="level"><option value="">All</option>{% for l in levels %}<option value="{{ l.code }}" {% if level == l.code %}selected{% endif %}>{{ l.code }}</option>{% endfor %}</select></div><button class="button button--small" type="submit">Filter</button></form>
+<div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Level</th><th>School</th><th>Joined</th><th>Status</th></tr></thead><tbody>
+{% for u in page %}<tr><td><a href="{% url 'manage:student' u.pk %}">{{ u.full_name }}</a></td><td>{{ u.email }}</td><td>{{ u.profile.level.code }}</td><td>{{ u.profile.school_name|default:"–" }}</td><td>{{ u.date_joined|date:"j M Y" }}</td><td>{% if u.is_active %}<span class="badge badge--ok">Active</span>{% else %}<span class="badge badge--bad">Suspended</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No students match.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "manage/_pager.html" %}
+{% endblock %}

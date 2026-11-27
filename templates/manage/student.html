@@ -1,0 +1,12 @@
+{% extends "manage/_base.html" %}
+{% block mtitle %}{{ student.full_name }}{% endblock %}
+{% block body %}
+<div class="crumbs"><a href="{% url 'manage:students' %}">Students</a> / {{ student.full_name }}</div>
+<h1>{{ student.full_name }}</h1><p class="lead">{{ student.email }} · joined {{ student.date_joined|date:"j F Y" }}</p>
+<div class="grid grid--2"><div class="card"><h3>Account</h3>
+<form method="post" class="form" novalidate>{% csrf_token %}{% include "partials/_form_errors.html" %}{% include "partials/_field.html" with field=form.level %}
+<div class="field field--check"><label>{{ form.is_active }} {{ form.is_active.label }}</label></div><div class="form-actions"><button class="button button--small" type="submit">Save</button></div></form></div>
+<div class="card"><h3>Subscriptions</h3>{% for s in subs %}<p>{{ s.plan.name }} · {{ s.get_status_display }}{% if s.ends_on %} · until {{ s.ends_on|date:"j M Y" }}{% endif %}</p>{% empty %}<p class="muted">None.</p>{% endfor %}</div>
+<div class="card"><h3>Payments</h3>{% for p in payments %}<p>{{ p.created_at|date:"j M Y" }} · {{ p.currency }} {{ p.amount|floatformat:"-2" }} · {{ p.get_status_display }}</p>{% empty %}<p class="muted">None.</p>{% endfor %}</div>
+<div class="card"><h3>Recent activity</h3>{% for a in activity %}<p>{{ a.get_action_display }}{% if a.resource %}: {{ a.resource.title }}{% endif %} <span class="muted">· {{ a.created_at|timesince }} ago</span></p>{% empty %}<p class="muted">None.</p>{% endfor %}</div></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% block mtitle %}Manage{% endblock %} · Diamond Learning{% endblock %}
+{% block content %}
+{% with ns=request.resolver_match.url_name %}
+<div class="admin">
+  <nav class="admin-nav" aria-label="Staff">
+    <h2>Overview</h2><a href="{% url 'manage:home' %}" {% if ns == 'home' %}aria-current="page"{% endif %}>Dashboard</a>
+    <h2>People</h2><a href="{% url 'manage:students' %}" {% if ns == 'students' or ns == 'student' %}aria-current="page"{% endif %}>Students</a>
+    <h2>Content</h2>
+    <a href="{% url 'manage:resources' %}" {% if 'resource' in ns %}aria-current="page"{% endif %}>Resources</a>
+    <a href="{% url 'manage:subjects' %}">Subjects</a><a href="{% url 'manage:years' %}">Academic years</a>
+    <a href="{% url 'manage:papers' %}">Papers</a><a href="{% url 'manage:periods' %}">Examination periods</a>
+    <h2>Money</h2>
+    <a href="{% url 'manage:plans' %}">Plans</a><a href="{% url 'manage:payments' %}" {% if ns == 'payments' %}aria-current="page"{% endif %}>Payments</a>
+    <a href="{% url 'manage:rules' %}">Level upgrades</a>
+    <h2>System</h2><a href="{% url 'manage:audit' %}" {% if ns == 'audit' %}aria-current="page"{% endif %}>Audit log</a>
+  </nav>
+  <main class="admin-main" id="main">{% block body %}{% endblock %}</main>
+</div>
+{% endwith %}
+{% endblock %}

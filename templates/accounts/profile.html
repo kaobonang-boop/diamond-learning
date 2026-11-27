@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Your profile · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero"><h1>Your profile</h1></section>
+<div class="page-body page-body--narrow">
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {% include "partials/_form_errors.html" %}
+    {% include "partials/_field.html" with field=form.full_name %}
+    <div class="field"><label>Email address</label><p>{{ user.email }}</p></div>
+    {% if user.is_student %}
+      <div class="field"><label>Examination level</label><p>{{ user.profile.level.code }}: {{ user.profile.level.name }}</p><p class="help">Your level can only be changed by an administrator or when you upgrade to the next level.</p></div>
+      {% include "partials/_field.html" with field=form.school_name %}
+    {% endif %}
+    <div class="form-actions"><button class="button" type="submit">Save changes</button><a class="textlink textlink--dark" href="{% url 'accounts:password_change' %}">Change password&nbsp; →</a></div>
+  </form>
+</div>
+{% endblock %}

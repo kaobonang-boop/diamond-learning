@@ -1,0 +1,57 @@
+# Render Blueprint. Review before applying: applying creates billable resources and a new web service.
+databases:
+  - name: diamond-db
+    databaseName: diamond_learning
+    user: diamond
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: diamond-learning
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate --noinput && python manage.py createcachetable
+    startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 3 --access-logfile -
+    healthCheckPath: /healthz/
+    envVars:
+      - {key: PYTHON_VERSION, value: "3.13.0"}
+      - {key: DJANGO_SETTINGS_MODULE, value: config.settings.prod}
+      - {key: DJANGO_SECRET_KEY, generateValue: true}
+      - {key: DJANGO_ALLOWED_HOSTS, sync: false}          # e.g. diamond-learning.onrender.com,www.yourdomain.com
+      - {key: DJANGO_CSRF_TRUSTED_ORIGINS, sync: false}   # e.g. https://diamond-learning.onrender.com
+      - {key: DJANGO_ADMIN_URL, sync: false}              # a non-guessable path, e.g. staff-8f3k2/
+      - {key: DATABASE_URL, fromDatabase: {name: diamond-db, property: connectionString}}
+      - {key: SITE_URL, sync: false}
+      - {key: SUPPORT_EMAIL, sync: false}
+      - {key: DEFAULT_FROM_EMAIL, sync: false}
+      - {key: EMAIL_HOST, sync: false}
+      - {key: EMAIL_PORT, value: "587"}
+      - {key: EMAIL_HOST_USER, sync: false}
+      - {key: EMAIL_HOST_PASSWORD, sync: false}
+      - {key: DOCUMENT_BUCKET_NAME, sync: false}
+      - {key: DOCUMENT_BUCKET_ENDPOINT_URL, sync: false}
+      - {key: DOCUMENT_BUCKET_REGION, sync: false}
+      - {key: DOCUMENT_BUCKET_ACCESS_KEY_ID, sync: false}
+      - {key: DOCUMENT_BUCKET_SECRET_ACCESS_KEY, sync: false}
+      - {key: PAYMENT_PROVIDER, value: dpo}
+      - {key: PAYMENT_WEBHOOK_SECRET, sync: false}
+      - {key: DPO_COMPANY_TOKEN, sync: false}
+      - {key: DPO_SERVICE_TYPE, sync: false}
+      - {key: SENTRY_DSN, sync: false}
+
+  - type: cron
+    name: diamond-expire-subscriptions
+    runtime: python
+    schedule: "15 22 * * *"   # 00:15 Africa/Gaborone
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py expire_subscriptions
+    envVars:
+      - {key: DJANGO_SETTINGS_MODULE, value: config.settings.prod}
+      - {key: DJANGO_SECRET_KEY, sync: false}
+      - {key: DATABASE_URL, fromDatabase: {name: diamond-db, property: connectionString}}
+      - {key: DJANGO_ALLOWED_HOSTS, sync: false}
+      - {key: EMAIL_HOST, sync: false}
+      - {key: EMAIL_HOST_USER, sync: false}
+      - {key: EMAIL_HOST_PASSWORD, sync: false}
+      - {key: DEFAULT_FROM_EMAIL, sync: false}

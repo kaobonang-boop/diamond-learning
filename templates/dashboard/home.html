@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="eyebrow">{{ level.code }} · {{ level.name }}</div>
+  <h1>Hello, {{ user.get_short_name }}.</h1>
+</section>
+<div class="page-body">
+  {% if upgrade %}
+    <div class="banner" data-reveal><strong>{{ upgrade.prompt_text|default:"Your examination period has ended." }}</strong> Ready to move up to {{ upgrade.to_level.code }}? <a class="textlink textlink--dark" href="{% url 'subscriptions:overview' %}">See upgrade options&nbsp; →</a></div>
+  {% endif %}
+  <div class="grid grid--3" data-stagger>
+    <div class="stat">
+      <small class="label">Subscription</small>
+      {% if subscription %}
+        <div class="num">Active</div><p class="muted">{{ subscription.plan.name }} · until {{ subscription.ends_on|date:"j F Y" }}</p>
+      {% else %}
+        <div class="num">None</div><p class="muted">Free resources are open to you. <a href="{% url 'subscriptions:overview' %}">View plans</a></p>
+      {% endif %}
+    </div>
+    <div class="stat">
+      <small class="label">Resources opened</small>
+      <div class="num">{{ opened_count }}<small>of {{ total_available }}</small></div>
+      <div class="progress" role="progressbar" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100" aria-label="Share of your level's resources opened"><span data-progress="{{ progress }}"></span></div>
+    </div>
+    <div class="stat">
+      <small class="label">Examination period ends</small>
+      {% if exam_period %}<div class="num">{{ exam_period.ends_on|date:"j M Y" }}</div><p class="muted">{{ exam_period }}</p>{% else %}<div class="num">Not set</div><p class="muted">No upcoming period has been published for {{ level.code }}.</p>{% endif %}
+    </div>
+  </div>
+
+  <h2 class="card-title" data-reveal>Continue studying</h2>
+  {% if recent %}
+    <div class="resource-list" data-stagger>{% for item in recent %}{% include "resources/_resource_row.html" with resource=item.resource %}{% endfor %}</div>
+  {% else %}
+    <div class="empty" data-reveal><h3>Nothing opened yet</h3><p>Resources you open will appear here.</p><a class="button" href="{% url 'library:home' %}">Browse the library <span aria-hidden="true">↗</span></a></div>
+  {% endif %}
+
+  <h2 class="card-title" data-reveal>Saved resources</h2>
+  {% if saved %}
+    <div class="resource-list" data-stagger>{% for item in saved %}{% include "resources/_resource_row.html" with resource=item.resource %}{% endfor %}</div>
+  {% else %}
+    <p class="muted">You have not saved anything yet.</p>
+  {% endif %}
+
+  <h2 class="card-title" data-reveal>Recent activity</h2>
+  {% if activity %}
+    <ul class="activity-list">{% for a in activity %}<li>{{ a.get_action_display }}{% if a.resource %}: {{ a.resource.title }}{% endif %} <span class="muted">· {{ a.created_at|timesince }} ago</span></li>{% endfor %}</ul>
+  {% else %}
+    <p class="muted">No activity yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

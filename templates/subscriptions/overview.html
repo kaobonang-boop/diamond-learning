@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Subscription · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="eyebrow">{{ user.profile.level.code }}</div><h1>Your subscription</h1></section>
+<div class="page-body">
+  {% if current %}
+    <div class="banner"><p><strong>Active: {{ current.plan.name }}</strong> · access until {{ current.ends_on|date:"j F Y" }}.</p></div>
+  {% else %}
+    <div class="banner banner--warn"><p>You do not have an active subscription. Resources marked Free are still open to you.</p></div>
+  {% endif %}
+  {% if offer %}<div class="banner"><p><strong>{{ offer.prompt_text|default:"Your examination period has ended." }}</strong> You can move up to {{ offer.to_level.code }} by choosing a {{ offer.to_level.code }} plan below.</p></div>{% endif %}
+
+  <h2 class="card-title">Plans</h2>
+  {% if rows %}
+    <div class="plan-grid">
+      {% for r in rows %}
+      <div class="plan">
+        <small>{{ r.plan.level.code }}{% if r.is_upgrade %} · upgrade{% endif %}</small>
+        <h3>{{ r.plan.name }}</h3>
+        <div class="price">{{ CURRENCY }} {{ r.plan.price|floatformat:"-2" }} <span>/ {% if r.plan.months == 1 %}month{% else %}{{ r.plan.months }} months{% endif %}</span></div>
+        <p class="muted">Access until {{ r.ends_on|date:"j F Y" }}{% if r.capped %}, the end of the examination period{% endif %}.</p>
+        <form method="post" action="{% url 'payments:checkout' r.plan.pk %}">{% csrf_token %}<button class="button button--navy button--small" type="submit">{% if current %}Extend{% else %}Subscribe{% endif %} <span aria-hidden="true">↗</span></button></form>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty"><h3>No plans are available right now</h3><p>Plans for {{ user.profile.level.code }} appear here once they are published and an examination period is set.</p></div>
+  {% endif %}
+
+  <h2 class="card-title">Payment history</h2>
+  {% if payments %}
+  <div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+    {% for p in payments %}<tr><td>{{ p.created_at|date:"j M Y" }}</td><td>{{ p.subscription.plan.name }}</td><td>{{ p.currency }} {{ p.amount|floatformat:"-2" }}</td><td><span class="badge {% if p.status == 'succeeded' %}badge--ok{% elif p.status == 'failed' %}badge--bad{% else %}badge--warn{% endif %}">{{ p.get_status_display }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="muted">No payments yet.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% load static %}
+<div class="viewer-shell" data-viewer data-src="{% url 'library:file' src %}" data-pdfjs="{% static 'vendor/pdfjs/pdf.min.mjs' %}" data-worker="{% static 'vendor/pdfjs/pdf.worker.min.mjs' %}" data-fonts="{% static 'vendor/pdfjs/standard_fonts/' %}">
+  <div class="viewer-bar">
+    <div class="viewer-controls">
+      <button type="button" class="vbtn" data-act="prev" aria-label="Previous page">‹</button>
+      <span class="viewer-count"><span data-role="page">1</span> / <span data-role="pages">–</span></span>
+      <button type="button" class="vbtn" data-act="next" aria-label="Next page">›</button>
+    </div>
+    <div class="viewer-controls">
+      <button type="button" class="vbtn" data-act="zoom-out" aria-label="Zoom out">−</button>
+      <span class="viewer-count" data-role="zoom">100%</span>
+      <button type="button" class="vbtn" data-act="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" class="vbtn" data-act="fit" aria-label="Fit to width">Fit</button>
+      <button type="button" class="vbtn" data-act="fullscreen" aria-label="Full screen">⛶</button>
+    </div>
+  </div>
+  <div class="viewer-stage" data-role="stage" tabindex="0" aria-label="Document pages"><div class="viewer-message" data-role="message"><span class="spinner" aria-hidden="true"></span> Loading document…</div><div class="viewer-pages" data-role="wrap"></div></div>
+</div>

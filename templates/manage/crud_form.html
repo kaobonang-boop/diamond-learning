@@ -1,0 +1,9 @@
+{% extends "manage/_base.html" %}
+{% block mtitle %}{{ c.title }}{% endblock %}
+{% block body %}
+<div class="crumbs"><a href="{% url 'manage:'|add:c.key %}">{{ c.title }}</a> / {% if instance %}Edit{% else %}Add{% endif %}</div>
+<h1>{% if instance %}Edit{% else %}Add{% endif %}</h1>
+<form method="post" class="form page-body--narrow" novalidate>{% csrf_token %}{% include "partials/_form_errors.html" %}
+{% for field in form %}{% if field.field.widget.input_type == "checkbox" %}<div class="field field--check"><label>{{ field }} {{ field.label }}</label>{% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>{% else %}{% include "partials/_field.html" %}{% endif %}{% endfor %}
+<div class="form-actions"><button class="button" type="submit">Save</button><a class="textlink textlink--dark" href="{% url 'manage:'|add:c.key %}">Cancel</a></div></form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ resource.title }} · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="crumbs"><a href="{% url 'library:home' %}">Library</a> / {{ resource.subject.name }}{% if resource.year %} / {{ resource.year }}{% endif %}</div>
+  <h1>{{ resource.title }}</h1>
+  <div class="actions">
+    {% if companion %}<a class="button button--small" href="{% url 'library:side_by_side' resource.pk companion.pk %}">Open with {{ companion.resource_type.name|lower }}</a>{% endif %}
+    <a class="button button--ghost button--small" href="{% url 'library:download' resource.pk %}">Download PDF</a>
+    {% if user.is_student %}
+    <form method="post" action="{% url 'library:save' resource.pk %}">{% csrf_token %}<button class="button button--ghost button--small" type="submit">{% if is_saved %}Remove from saved{% else %}Save{% endif %}</button></form>
+    {% endif %}
+  </div>
+</section>
+<div class="page-body">
+  {% include "resources/_viewer.html" with src=resource.pk id="a" %}
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/viewer.js' %}"></script>{% endblock %}

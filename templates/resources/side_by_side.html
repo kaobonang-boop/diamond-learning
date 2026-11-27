@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ left.title }} with {{ right.title }} · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="crumbs"><a href="{% url 'library:home' %}">Library</a> / <a href="{% url 'library:detail' left.pk %}">{{ left.title }}</a> / Side by side</div><h1>{{ left.subject.name }}{% if left.paper %} · Paper {{ left.paper.number }}{% endif %}</h1></section>
+<div class="page-body">
+  <div class="grid grid--2">
+    <div><h2 class="card-title">{{ left.resource_type.name }}</h2>{% include "resources/_viewer.html" with src=left.pk %}</div>
+    <div><h2 class="card-title">{{ right.resource_type.name }}</h2>{% include "resources/_viewer.html" with src=right.pk %}</div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/viewer.js' %}"></script>{% endblock %}

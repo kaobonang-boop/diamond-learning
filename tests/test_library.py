@@ -1,0 +1,139 @@
+from django.urls import reverse
+
+from apps.dashboard.models import StudentActivity
+from apps.resources.models import SavedResource
+from apps.subscriptions.services import activate_subscription
+from apps.subscriptions.models import StudentSubscription
+
+from .base import DiamondTestCase
+
+
+class AccessTests(DiamondTestCase):
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.free = cls.make_resource(cls.maths_jce, free=True, title="Free JCE")
+        cls.paid = cls.make_resource(cls.maths_jce, title="Paid JCE")
+        cls.draft = cls.make_resource(cls.maths_jce, free=True, published=False, title="Draft JCE")
+        cls.bg = cls.make_resource(cls.maths_bgcse, free=True, title="Free BGCSE")
+
+    def subscribe(self, user, plan):
+        sub = StudentSubscription.objects.create(user=user, plan=plan)
+        activate_subscription(sub)
+
+    def file(self, r):
+        return self.client.get(reverse("library:file", args=[r.pk]))
+
+    def test_anonymous_redirected_to_login(self):
+        self.assertEqual(self.file(self.free).status_code, 302)
+
+    def test_free_resource_open_without_subscription(self):
+        self.login(self.student)
+        r = self.file(self.free)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["Content-Type"], "application/pdf")
+        self.assertIn("no-store", r["Cache-Control"])
+        self.assertEqual(r["X-Content-Type-Options"], "nosniff")
+
+    def test_paid_resource_blocked_without_subscription_but_page_explains(self):
+        self.login(self.student)
+        self.assertEqual(self.file(self.paid).status_code, 404)
+        self.assertEqual(self.client.get(reverse("library:download", args=[self.paid.pk])).status_code, 404)
+        r = self.client.get(reverse("library:detail", args=[self.paid.pk]))
+        self.assertEqual(r.status_code, 403)
+        self.assertContains(r, "active subscription", status_code=403)
+
+    def test_paid_resource_open_with_subscription(self):
+        self.subscribe(self.student, self.jce_plan)
+        self.login(self.student)
+        self.assertEqual(self.file(self.paid).status_code, 200)
+
+    def test_other_level_never_reachable_even_if_free_or_subscribed(self):
+        self.subscribe(self.student, self.jce_plan)
+        self.login(self.student)
+        self.assertEqual(self.file(self.bg).status_code, 404)
+        self.assertEqual(self.client.get(reverse("library:detail", args=[self.bg.pk])).status_code, 404)
+
+    def test_subscription_for_other_level_does_not_unlock(self):
+        sub = StudentSubscription.objects.create(user=self.student, plan=self.bgcse_plan)
+        activate_subscription(sub)
+        self.login(self.student)
+        self.assertEqual(self.file(self.paid).status_code, 404)
+
+    def test_unpublished_hidden_from_students_but_not_staff(self):
+        self.login(self.student)
+        self.assertEqual(self.file(self.draft).status_code, 404)
+        self.client.logout()
+        self.login(self.staff)
+        self.assertEqual(self.file(self.draft).status_code, 200)
+
+    def test_library_lists_only_own_level_published(self):
+        self.login(self.student)
+        r = self.client.get(reverse("library:home"))
+        titles = [x.title for x in r.context["page"].object_list]
+        self.assertCountEqual(titles, ["Free JCE", "Paid JCE"])
+
+    def test_search_and_filters(self):
+        self.login(self.student)
+        r = self.client.get(reverse("library:home"), {"q": "paid"})
+        self.assertEqual([x.title for x in r.context["page"].object_list], ["Paid JCE"])
+        r = self.client.get(reverse("library:home"), {"type": "mark-scheme"})
+        self.assertEqual(r.context["total"], 0)
+        r = self.client.get(reverse("library:home"), {"sort": "title"})
+        self.assertEqual([x.title for x in r.context["page"].object_list], ["Free JCE", "Paid JCE"])
+        r = self.client.get(reverse("library:home"), {"subject": "abc", "year": "x"})  # junk is ignored, not a 500
+        self.assertEqual(r.status_code, 200)
+
+    def test_viewing_records_activity_and_recent(self):
+        self.login(self.student)
+        self.client.get(reverse("library:detail", args=[self.free.pk]))
+        self.assertTrue(StudentActivity.objects.filter(user=self.student, action="view", resource=self.free).exists())
+        self.assertEqual(self.student.recent_resources.get().view_count, 1)
+
+    def test_save_toggle_and_cannot_save_locked(self):
+        self.login(self.student)
+        url = reverse("library:save", args=[self.free.pk])
+        self.client.post(url)
+        self.assertTrue(SavedResource.objects.filter(user=self.student, resource=self.free).exists())
+        self.client.post(url)
+        self.assertFalse(SavedResource.objects.filter(user=self.student, resource=self.free).exists())
+        self.assertEqual(self.client.post(reverse("library:save", args=[self.paid.pk])).status_code, 404)
+
+    def test_dashboard_progress_is_real(self):
+        self.login(self.student)
+        r = self.client.get(reverse("dashboard:home"))
+        self.assertEqual((r.context["opened_count"], r.context["total_available"], r.context["progress"]), (0, 2, 0))
+        self.client.get(reverse("library:detail", args=[self.free.pk]))
+        r = self.client.get(reverse("dashboard:home"))
+        self.assertEqual((r.context["opened_count"], r.context["progress"]), (1, 50))
+
+    def test_side_by_side_requires_same_paper_and_access(self):
+        from apps.academics.models import Paper
+        paper = Paper.objects.create(subject=self.maths_jce, year=self.year, number=1)
+        qp = self.make_resource(self.maths_jce, "question-paper", free=True, paper=paper, title="QP")
+        ms = self.make_resource(self.maths_jce, "mark-scheme", free=False, paper=paper, title="MS")
+        self.login(self.student)
+        self.assertEqual(self.client.get(reverse("library:side_by_side", args=[qp.pk, ms.pk])).status_code, 404)
+        self.subscribe(self.student, self.jce_plan)
+        self.assertEqual(self.client.get(reverse("library:side_by_side", args=[qp.pk, ms.pk])).status_code, 200)
+        self.assertEqual(self.client.get(reverse("library:side_by_side", args=[qp.pk, self.free.pk])).status_code, 404)
+
+
+class StorageTests(DiamondTestCase):
+    def test_private_files_have_no_public_url(self):
+        r = self.make_resource(self.maths_jce, free=True)
+        with self.assertRaises(ValueError):
+            r.file.url
+
+    def test_upload_validation_rejects_non_pdf_and_deletes_file_with_record(self):
+        from django.core.exceptions import ValidationError
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from apps.resources.models import validate_pdf
+        with self.assertRaises(ValidationError):
+            validate_pdf(SimpleUploadedFile("a.pdf", b"<html>not a pdf</html>"))
+        r = self.make_resource(self.maths_jce)
+        path = r.file.path
+        import os
+        self.assertTrue(os.path.exists(path))
+        r.delete()
+        self.assertFalse(os.path.exists(path))

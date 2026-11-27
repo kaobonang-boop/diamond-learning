@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static humanize %}
+{% block title %}Diamond Learning: Pressure Makes Diamonds{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="eyebrow">Botswana's examination resource platform</div>
+    <h1 id="hero-title">Pressure makes <em>diamonds.</em></h1>
+    <p>Preparation changes everything. Find the papers, notes and study resources you need to walk into your next examination with confidence.</p>
+    <div class="actions">
+      {% if user.is_authenticated and user.is_student %}
+        <a class="button" href="{% url 'library:home' %}">Open your library <span aria-hidden="true">↗</span></a>
+        <a class="textlink" href="{% url 'dashboard:home' %}">Go to your dashboard&nbsp; →</a>
+      {% else %}
+        <a class="button" href="{% url 'accounts:register' %}">Create your account <span aria-hidden="true">↗</span></a>
+        <a class="textlink" href="#about">Discover Diamond Learning&nbsp; →</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="side-note" aria-hidden="true">Learn · Prepare · Excel</div>
+    <div class="photo-frame">
+      {% if HERO_IMAGE_URL %}
+        <img src="{{ HERO_IMAGE_URL }}" alt="Students studying together" width="1400" height="1000" fetchpriority="high">
+      {% else %}
+        <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A faceted diamond">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a4d"/><stop offset="1" stop-color="#091a33"/></linearGradient>
+          </defs>
+          <rect width="600" height="520" fill="url(#hg)"/>
+          <circle cx="300" cy="250" r="210" fill="none" stroke="#36b7e9" stroke-opacity=".14"/>
+          <circle cx="300" cy="250" r="150" fill="none" stroke="#36b7e9" stroke-opacity=".1"/>
+          <g transform="translate(0 20)">
+            <polygon points="190,120 410,120 370,215 230,215" fill="#5dc2ec"/>
+            <polygon points="190,120 100,215 230,215" fill="#2f86c9"/>
+            <polygon points="410,120 500,215 370,215" fill="#1a6fb0"/>
+            <polygon points="100,215 230,215 300,440" fill="#0c5a9a"/>
+            <polygon points="230,215 370,215 300,440" fill="#36b7e9"/>
+            <polygon points="370,215 500,215 300,440" fill="#0a4a83"/>
+            <polyline points="190,120 230,215 300,440" fill="none" stroke="#ffffff" stroke-opacity=".35"/>
+            <polyline points="410,120 370,215 300,440" fill="none" stroke="#ffffff" stroke-opacity=".22"/>
+            <path d="M255 150 L330 150" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      {% endif %}
+      <div class="photo-caption">Built for the next generation</div>
+    </div>
+    <div class="photo-index" aria-hidden="true">{{ levels|length|stringformat:"02d" }}<small>exam levels</small></div>
+  </div>
+  <div class="hero-bottom">
+    <span>{% for level in levels %}<strong>{{ level.code }}</strong>{% if not forloop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</span>
+    <span>Learn with purpose. <strong>Prepare with confidence.</strong></span>
+  </div>
+</section>
+
+<section class="intro" id="about">
+  <div data-reveal><div class="section-label">A better way to prepare</div><h2>Big goals are built one study session at a time.</h2></div>
+  <div class="intro-copy" data-reveal>The right resource at the right time can change how you approach an examination. <strong>Diamond Learning brings essential study materials together</strong> in one organised place, so students can spend less time searching and more time learning.</div>
+</section>
+
+<section class="levels" id="levels">
+  <div class="section-head" data-reveal>
+    <div><div class="section-label">Find your starting point</div><h2>Choose your level.</h2></div>
+    <p>Focused resources for every stage of your academic journey.</p>
+  </div>
+  <div class="level-grid" data-stagger>
+    {% for level in levels %}
+      <a class="level" href="#level-{{ level.code|lower }}">
+        <small>{{ forloop.counter|stringformat:"02d" }} / {{ level.name|upper }}</small>
+        <h3>{{ level.code }}</h3>
+        <p>{{ level.description }}</p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="levels-detail-title">
+  <div class="section-head" data-reveal>
+    <div><div class="section-label">Three examinations, one place</div><h2 id="levels-detail-title">What each level includes.</h2></div>
+    <p>Every account belongs to one level, so you only see what is relevant to your own examination.</p>
+  </div>
+  {% for level in levels %}
+    <article class="level-detail" id="level-{{ level.code|lower }}" data-reveal>
+      <div>
+        <div class="section-label">{{ level.name }}</div>
+        <h3>{{ level.code }}</h3>
+      </div>
+      <div>
+        <p>{{ level.description }}</p>
+        {% if level.active_subjects %}
+          <ul class="chips" aria-label="{{ level.code }} subjects">
+            {% for subject in level.active_subjects %}<li class="chip">{{ subject.name }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">The {{ level.code }} subject list is being prepared.</p>
+        {% endif %}
+        <a class="textlink textlink--dark" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}">{% if user.is_authenticated %}Open the library{% else %}Register for {{ level.code }}{% endif %}&nbsp; →</a>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+
+<section class="section section--mist" aria-labelledby="features-title">
+  <div class="section-head" data-reveal>
+    <div><div class="section-label">The platform</div><h2 id="features-title">Everything in its place.</h2></div>
+    <p>Built for finding the right paper quickly, then studying it properly.</p>
+  </div>
+  <div class="feature-grid" data-stagger>
+    <div class="feature"><span class="section-label">Organised archive</span><h3>Level, subject, year, paper</h3><p>Resources follow the same path as an examination: level, then subject, year and paper, then the type of document.</p></div>
+    <div class="feature"><span class="section-label">Find it fast</span><h3>Search and filter</h3><p>Narrow by subject, year, paper number and resource type, or search by title. Sort by newest, oldest or title.</p></div>
+    <div class="feature"><span class="section-label">Study properly</span><h3>Built-in PDF viewer</h3><p>Open papers in your browser with zoom, page navigation and full-screen reading, on a phone or a desktop.</p></div>
+    <div class="feature"><span class="section-label">Side by side</span><h3>Paper and mark scheme</h3><p>Where a mark scheme is available, open it next to its question paper to check your answers as you work.</p></div>
+    <div class="feature"><span class="section-label">Your shelf</span><h3>Save and revisit</h3><p>Save the resources you need and return to what you opened recently, straight from your dashboard.</p></div>
+    <div class="feature"><span class="section-label">Private by design</span><h3>Your level only</h3><p>Documents are delivered only to signed-in students of the right level with an active subscription, or when marked free.</p></div>
+  </div>
+</section>
+
+<section class="section section--navy" aria-labelledby="how-title">
+  <div class="section-head" data-reveal>
+    <div><div class="section-label section-label--light">How it works</div><h2 id="how-title">From sign-up to study in three steps.</h2></div>
+  </div>
+  <ol class="steps" data-stagger>
+    <li><h3>Create your account</h3><p>Register with your email and choose your examination level: PSLE, JCE or BGCSE.</p></li>
+    <li><h3>Choose how to access</h3><p>Open any resources marked free, or subscribe monthly for full access to your level's library.</p></li>
+    <li><h3>Find and study</h3><p>Search the archive, open papers in the viewer, save what you need and track what you have opened.</p></li>
+  </ol>
+</section>
+
+<section class="section" id="plans" aria-labelledby="plans-title">
+  <div class="section-head" data-reveal>
+    <div><div class="section-label">Subscription</div><h2 id="plans-title">Simple monthly access.</h2></div>
+    <p>Plans are priced per level. Access runs to the end of your examination period and is never charged beyond it.</p>
+  </div>
+  {% if plans %}
+    <div class="plan-grid" data-stagger>
+      {% for plan in plans %}
+        <div class="plan">
+          <small>{{ plan.level.code }}</small>
+          <h3>{{ plan.name }}</h3>
+          <div class="price">{{ CURRENCY }} {{ plan.price|floatformat:"-2" }} <span>/ {% if plan.months == 1 %}month{% else %}{{ plan.months }} months{% endif %}</span></div>
+          {% if plan.description %}<p class="muted">{{ plan.description }}</p>{% endif %}
+          <a class="button button--navy button--small" href="{% if user.is_authenticated %}{% url 'subscriptions:overview' %}{% else %}{% url 'accounts:register' %}?level={{ plan.level.code }}{% endif %}">{% if user.is_authenticated %}View plans{% else %}Get started{% endif %} <span aria-hidden="true">↗</span></a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty" data-reveal><h3>Plans are being finalised.</h3><p>Monthly plans for each level will appear here as soon as they are published. You can create an account now.</p><a class="button" href="{% url 'accounts:register' %}">Create your account <span aria-hidden="true">↗</span></a></div>
+  {% endif %}
+</section>
+
+<section class="section section--mist" id="faq" aria-labelledby="faq-title">
+  <div class="section-head" data-reveal><div><div class="section-label">Questions</div><h2 id="faq-title">Good to know.</h2></div></div>
+  <div class="faq" data-reveal>
+    <details><summary>What is Diamond Learning?</summary><p>An organised archive of examination resources for Botswana's PSLE, JCE and BGCSE: question papers, mark schemes, examiner reports, syllabus documents, revision notes and study guides, all in one place.</p></details>
+    <details><summary>Can I see resources from other levels?</summary><p>No. Each account belongs to one examination level and only that level's resources are available to it. This is enforced on our servers, not just in the page.</p></details>
+    <details><summary>Is it free?</summary><p>Creating an account is free. Resources marked as free are open to every student at that level. Full access to a level's library needs an active monthly subscription.</p></details>
+    <details><summary>How long does a subscription last?</summary><p>You pay monthly. Your access always ends on the final day of your examination period at the latest, so you are never charged for time after your examinations.</p></details>
+    <details><summary>I'm in JCE. What happens after my examinations?</summary><p>Once your JCE examination period has ended you will be invited to move up to BGCSE from your dashboard.</p></details>
+    <details><summary>How do payments work?</summary><p>Payments are handled by a secure payment provider. Diamond Learning never sees or stores your card details.</p></details>
+    <details><summary>Is Diamond Learning connected to the Botswana Examinations Council?</summary><p>No. Diamond Learning is an independent platform and is not affiliated with the Botswana Examinations Council.</p></details>
+  </div>
+</section>
+
+<section class="manifesto" aria-label="Our motto">
+  <h2 data-reveal>Pressure makes diamonds.<br><span>Preparation makes the difference.</span></h2>
+  <p data-reveal>Learn. Prepare. Excel.</p>
+</section>
+{% endblock %}
