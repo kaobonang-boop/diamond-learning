@@ -31,7 +31,7 @@
       {% if HERO_SLIDES %}
         <div class="hero-slides" data-slides>
           {% for url in HERO_SLIDES %}
-            <img class="hero-slide{% if forloop.first %} is-active{% endif %}" src="{{ url }}" alt="{% if forloop.first %}Students studying in a library{% endif %}" width="1400" height="1100"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+            <img class="hero-slide{% if forloop.first %} is-active{% endif %}" src="{{ url }}" alt="{% if forloop.first %}Students studying in a library{% endif %}" width="1400" height="1100"{% if forloop.first %} fetchpriority="high"{% endif %}>
           {% endfor %}
         </div>
       {% else %}

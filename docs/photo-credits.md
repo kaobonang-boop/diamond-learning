@@ -54,13 +54,13 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | levels/jce.jpg | Stock photo id 1642140027869-03591a109d61 (Unsplash) (cropped below the face, bracelet removed) |
 | levels/bgcse.jpg | Stock photo id 1642140076947-7d410aaaa911 (Unsplash) (cropped below the face) |
 
-## Home page hero slideshow (static/img/hero-2.jpg to hero-5.jpg)
+## Home page hero slideshow
 
-All from Pexels (free under the Pexels licence); photo pages are `https://www.pexels.com/photo/<id>/`.
+Slide 1 is `static/img/hero.jpg` (the original). Slides 2 to 5 are from Pexels (free under the Pexels licence); photo pages are `https://www.pexels.com/photo/<id>/`.
 
 | File | Pexels photo id |
 | --- | --- |
-| hero-2.jpg | 34162714 |
-| hero-3.jpg | 6550161 |
-| hero-4.jpg | 9159000 |
-| hero-5.jpg | 9158370 |
+| hero-2.jpg | 30058879 (cropped below the face) |
+| hero-3.jpg | 5685817 |
+| hero-4.jpg | 6684219 |
+| hero-5.jpg | 8654754 |

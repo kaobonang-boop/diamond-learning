@@ -113,10 +113,14 @@
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var i = 0;
     setInterval(function () {
-      slides[i].classList.remove("is-active");
+      var old = slides[i];
       i = (i + 1) % slides.length;
+      old.classList.remove("is-active");
+      old.classList.add("is-prev");
+      slides[i].classList.remove("is-prev");
       slides[i].classList.add("is-active");
-    }, 5500);
+      setTimeout(function () { old.classList.remove("is-prev"); }, 2600);
+    }, 5000);
   }
 
   root.classList.remove("no-js");
