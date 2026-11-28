@@ -484,7 +484,7 @@ button.textlink{background:none;border:0;padding:0;font:inherit;cursor:pointer;c
 @media (max-width:900px){
   .hero-picks{grid-column:auto}
   .level-detail{padding:250px 6vw 44px;grid-template-columns:1fr;gap:18px;align-items:start}
-  .level-detail__photo{width:100%;height:260px;bottom:auto;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
+  .level-detail__photo{width:100%;height:260px;filter:brightness(1.18) contrast(1.05);bottom:auto;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
 }
 .section--navy .section-head p{color:#b8c6d6}
 .subject-picker--strip a span small{display:block;margin-top:2px;font:500 14px/1.2 var(--sans, inherit);letter-spacing:1.5px;color:#dbe6f2}
