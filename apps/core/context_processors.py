@@ -3,7 +3,7 @@ from django.contrib.staticfiles import finders
 from django.templatetags.static import static
 
 _HERO = "img/hero.jpg"
-_SLIDES = ["img/hero.jpg", "img/hero-2.jpg", "img/hero-3.jpg", "img/hero-4.jpg", "img/hero-5.jpg"]
+_SLIDES = ["img/hero.jpg"]
 
 
 def site(request):
