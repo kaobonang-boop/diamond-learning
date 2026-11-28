@@ -262,3 +262,16 @@ class HomePageSectionsTests(DiamondTestCase):
         page = self.client.get(reverse("core:home"))
         self.assertContains(page, '<a class="feature" href="#levels">', count=4)
         self.assertContains(page, "feature__go")
+
+    def test_strip_puts_maths_and_sciences_first_then_business_stats_accounting(self):
+        from apps.academics.subject_art import strip_subjects
+        from apps.academics.models import ExamLevel
+        names = [s.name for s in strip_subjects(list(ExamLevel.objects.filter(is_active=True)))]
+        self.assertEqual(names[:2], ["Mathematics", "Mathematics"])
+        sciences = {"Science", "Science (Double Award)", "Biology", "Chemistry", "Physics", "Human and Social Biology", "Additional Mathematics"}
+        self.assertTrue(sciences <= set(names[:10]))
+        self.assertLess(names.index("Biology"), names.index("Business Studies"))
+        self.assertLess(names.index("Business Studies"), names.index("Statistics"))
+        self.assertLess(names.index("Statistics"), names.index("Accounting"))
+        self.assertLess(names.index("Accounting"), names.index("English Language"))
+

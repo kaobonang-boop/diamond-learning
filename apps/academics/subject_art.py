@@ -58,25 +58,42 @@ def sort_subjects(subjects):
 LEVEL_PHOTO = {"JCE": "jce", "BGCSE": "bgcse"}
 
 
-def strip_subjects(levels, limit=14):
+# Home page strip: the subjects students find hardest come first, so a new visitor sees them straight away.
+_STRIP_TIER_0 = [
+    "Mathematics", "Additional Mathematics",
+    "Science", "Science (Single Award)", "Science (Double Award)", "General Science",
+    "Biology", "Chemistry", "Physics", "Human and Social Biology",
+]
+_STRIP_TIER_1 = [
+    "Business Studies", "Statistics", "Accounting", "Commerce and Accounting",
+    "Commerce and Office Procedures", "Commerce",
+]
+
+
+def _strip_rank(name):
+    if name in _STRIP_TIER_0:
+        return (0, _STRIP_TIER_0.index(name))
+    if name in _STRIP_TIER_1:
+        return (1, _STRIP_TIER_1.index(name))
+    if name in ("English", "English Language"):
+        return (2, 0)
+    return (3, 0)
+
+
+def strip_subjects(levels, limit=18):
     """A mixed, photo-bearing selection of subjects for the home page strip.
 
-    Takes each level's subjects in display order and alternates between levels, so a visitor
-    sees both JCE and BGCSE; skips a subject whose photo is already in the strip.
+    Order: Mathematics and the sciences first, then Business Studies, Statistics and Accounting, then English, then the rest
+    (A to Z). The same subject at two levels sits side by side. A subject whose photo is
+    already in the strip is skipped.
     """
-    from itertools import zip_longest
     from apps.academics.models import Subject
-    per_level = []
-    for level in levels:
-        subjects = sort_subjects(Subject.objects.select_related("level").filter(level=level, is_active=True))
-        per_level.append(subjects)
+    subjects = Subject.objects.select_related("level").filter(level__in=levels, is_active=True)
+    ordered = sorted(subjects, key=lambda s: (_strip_rank(s.name), s.name, s.level.order))
     chosen, seen = [], set()
-    for group in zip_longest(*per_level):
-        for subject in group:
-            if subject is None:
-                continue
-            key = photo_for(subject.name, subject.level.code)
-            if key and key not in seen:
-                seen.add(key)
-                chosen.append(subject)
+    for subject in ordered:
+        key = photo_for(subject.name, subject.level.code)
+        if key and key not in seen:
+            seen.add(key)
+            chosen.append(subject)
     return chosen[:limit]
