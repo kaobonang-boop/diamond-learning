@@ -6,15 +6,6 @@
   <h1>Your library</h1>
 </section>
 <div class="page-body">
-  {% if not subscribed and level %}
-    <div class="banner banner--warn"><p>Resources marked <strong>Free</strong> are open to you. <a href="{% url 'subscriptions:overview' %}">Subscribe</a> for the rest of the {{ level.code }} library.</p></div>
-  {% endif %}
-  {% if subject_cards %}
-  <h2 class="card-title" data-reveal>Subjects</h2>
-  <div class="subject-grid" data-stagger>
-    {% for c in subject_cards %}<a class="subject-tile{% if f.subject == c.subject.pk|stringformat:'s' %} is-active{% endif %}" href="?subject={{ c.subject.pk }}"><span>{{ c.subject.name }}</span><small>{% if not level %}{{ c.subject.level.code }} · {% endif %}{{ c.count }} resource{{ c.count|pluralize }}</small></a>{% endfor %}
-  </div>
-  {% endif %}
   <form class="filter-bar" method="get" data-autosubmit>
     <input type="search" name="q" value="{{ f.q }}" placeholder="Search by title or subject" aria-label="Search">
     <select name="subject" aria-label="Subject"><option value="">All subjects</option>{% for s in subjects %}<option value="{{ s.pk }}" {% if f.subject == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}{% if not level %} ({{ s.level.code }}){% endif %}</option>{% endfor %}</select>
@@ -24,6 +15,15 @@
     <select name="sort" aria-label="Sort"><option value="newest" {% if f.sort == 'newest' %}selected{% endif %}>Newest</option><option value="oldest" {% if f.sort == 'oldest' %}selected{% endif %}>Oldest</option><option value="title" {% if f.sort == 'title' %}selected{% endif %}>Title</option></select>
     <button class="button button--small" type="submit">Apply</button>
   </form>
+  {% if not subscribed and level %}
+    <div class="banner banner--warn"><p>Resources marked <strong>Free</strong> are open to you. <a href="{% url 'subscriptions:overview' %}">Subscribe</a> for the rest of the {{ level.code }} library.</p></div>
+  {% endif %}
+  {% if subject_cards %}
+  <h2 class="card-title" data-reveal>Subjects</h2>
+  <div class="subject-grid" data-stagger>
+    {% for c in subject_cards %}<a class="subject-tile{% if f.subject == c.subject.pk|stringformat:'s' %} is-active{% endif %}" href="?subject={{ c.subject.pk }}"><span>{{ c.subject.name }}</span><small>{% if not level %}{{ c.subject.level.code }} · {% endif %}{{ c.count }} resource{{ c.count|pluralize }}</small></a>{% endfor %}
+  </div>
+  {% endif %}
   <p class="result-meta">{{ total }} resource{{ total|pluralize }}{% if qs %} · <a href="{% url 'library:home' %}">Clear filters</a>{% endif %}</p>
   {% if page.object_list %}
     <div class="resource-list" data-stagger>{% for resource in page.object_list %}{% include "resources/_resource_row.html" %}{% endfor %}</div>
