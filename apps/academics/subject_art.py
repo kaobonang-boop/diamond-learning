@@ -12,7 +12,7 @@ PHOTO = {
     "Setswana": "setswana", "French": "french",
     "Social Studies": "social-studies", "Development Studies": "development-studies", "Geography": "geography", "History": "history",
     "Religious Education": "religion", "Religious and Moral Education": "religion", "Moral Education": "moral-education",
-    "Agriculture": "agriculture", "Animal Production": "animal-production", "Field Crop Production": "field-crop", "Horticulture": "horticulture",
+    "Agriculture": "agriculture-crops", "Animal Production": "animal-production", "Field Crop Production": "field-crop", "Horticulture": "horticulture",
     "Commerce": "commerce", "Commerce and Accounting": "accounting", "Commerce and Office Procedures": "office-procedures",
     "Business Studies": "business", "Accounting": "accounting",
     "Design and Technology": "design-technology", "Computer Studies": "computer",
@@ -24,6 +24,9 @@ PHOTO = {
 # Where a level needs its own picture for the same subject name: (level code, subject name) -> key.
 PHOTO_BY_LEVEL = {
     ("BGCSE", "Setswana"): "setswana-basket-2",
+    ("JCE", "Agriculture"): "agriculture-vegetables",
+    ("BGCSE", "English Language"): "english-writing",
+    ("BGCSE", "French"): "french-baguette",
 }
 
 # English first, then Mathematics, then the sciences, then everything else A to Z.

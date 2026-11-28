@@ -7,7 +7,8 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | --- | --- |
 | accounting.jpg | 1648201637025-1c77b9be3013 |
 | additional-mathematics.jpg | 1770719269462-d3c1ed7e184f |
-| agriculture.jpg | 1713289590437-65e4db863617 |
+| agriculture-crops.jpg | 1560327301-ad5b41c8b575 (BGCSE) |
+| agriculture-vegetables.jpg | 1790540742186-43670d9c773e (JCE) |
 | animal-production.jpg | 1764875485325-6e80cbef6031 |
 | art.jpg | 1613746203812-717e6e5db3da |
 | art-and-design.jpg | 1555942861-769f7774848a |
@@ -44,3 +45,5 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | commerce.jpg | 1663154438428-60cdc204f99b |
 | science-double.jpg | 1742137587512-1276fbcf973c |
 | science-general.jpg | 1761095596584-34731de3e568 |
+| english-writing.jpg | 1455390582262-044cdead277a (BGCSE English Language) |
+| french-baguette.jpg | 1768203630389-6c35ff248f17 (BGCSE French) |
