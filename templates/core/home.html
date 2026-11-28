@@ -83,10 +83,10 @@
   </div>
   {% for level in levels %}
     <article class="level-detail" id="level-{{ level.code|lower }}" data-reveal>
-      <div>
+      <a class="level-detail__title" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}" aria-label="{% if user.is_authenticated %}Open the library{% else %}Register for {{ level.code }}{% endif %}: {{ level.name }}">
         <div class="section-label">{{ level.name }}</div>
-        <h3>{{ level.code }}</h3>
-      </div>
+        <h3>{{ level.code }} <span class="level-detail__arrow" aria-hidden="true">↗</span></h3>
+      </a>
       <div>
         <p>{{ level.description }}</p>
         <a class="textlink textlink--dark" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}">{% if user.is_authenticated %}Open the library{% else %}Register for {{ level.code }}{% endif %}&nbsp; →</a>
