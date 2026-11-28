@@ -33,12 +33,17 @@ PHOTO_BY_LEVEL = {
     ("BGCSE", "Religious Education"): "religion-glass",
 }
 
-# English first, then Mathematics, then the sciences, then everything else A to Z.
+# Core subjects first (Mathematics, the sciences, English, Setswana), then Agriculture, Social Studies and
+# Moral Education, then everything else A to Z.
 _FIRST = [
-    "English", "English Language",
     "Mathematics", "Additional Mathematics",
     "Science", "General Science", "Science (Single Award)", "Science (Double Award)",
     "Biology", "Chemistry", "Physics", "Human and Social Biology",
+    "English", "English Language",
+    "Setswana",
+    "Agriculture",
+    "Social Studies",
+    "Moral Education",
 ]
 _RANK = {name: i for i, name in enumerate(_FIRST)}
 
@@ -48,7 +53,7 @@ def photo_for(name, level_code=None):
 
 
 def sort_subjects(subjects):
-    """Order subjects: English, Mathematics, sciences, then the rest alphabetically (level first when mixed)."""
+    """Order subjects: core subjects, Agriculture, Social Studies, Moral Education, then the rest A to Z (level first when mixed)."""
     return sorted(subjects, key=lambda s: (s.level.order, _RANK.get(s.name, len(_FIRST)), s.name))
 
 

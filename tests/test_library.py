@@ -204,13 +204,15 @@ class SubjectPhotosAndOrderTests(DiamondTestCase):
         from apps.academics.subject_art import sort_subjects
         from apps.academics.models import Subject
         names = [s.name for s in sort_subjects(Subject.objects.select_related("level").filter(level=self.bgcse, is_active=True))]
-        self.assertEqual(names[:2], ["English Language", "Mathematics"])
-        self.assertEqual(names[2], "Additional Mathematics")
-        self.assertEqual(names[3:9], ["Science (Single Award)", "Science (Double Award)", "Biology", "Chemistry", "Physics", "Human and Social Biology"])
-        rest = names[9:]
+        self.assertEqual(names[:2], ["Mathematics", "Additional Mathematics"])
+        self.assertEqual(names[2:8], ["Science (Single Award)", "Science (Double Award)", "Biology", "Chemistry", "Physics", "Human and Social Biology"])
+        self.assertEqual(names[8:10], ["English Language", "Setswana"])
+        from apps.academics.subject_art import _FIRST
+        rest = [n for n in names[10:] if n not in _FIRST]
         self.assertEqual(rest, sorted(rest))
         jce = [s.name for s in sort_subjects(Subject.objects.select_related("level").filter(level=self.jce, is_active=True))]
-        self.assertEqual(jce[:3], ["English", "Mathematics", "Science"])
+        self.assertEqual(jce[:5], ["Mathematics", "Science", "English", "Setswana", "Agriculture"])
+        self.assertEqual(jce[5:7], ["Social Studies", "Moral Education"])
         self.assertNotIn("General Science", jce)
 
     def test_every_seeded_subject_has_a_photo_that_exists(self):
