@@ -59,24 +59,7 @@
   <div class="intro-copy" data-reveal>The right resource at the right time can change how you approach an examination. <strong>Diamond Learning brings essential study materials together</strong> in one organised place, so students can spend less time searching and more time learning.</div>
 </section>
 
-<section class="levels" id="levels">
-  <div class="section-head" data-reveal>
-    <div><div class="section-label">Find your starting point</div><h2>Choose your level.</h2></div>
-    <p>Focused resources for every stage of your academic journey.</p>
-  </div>
-  <div class="level-grid" data-stagger>
-    {% for level in levels %}
-      <a class="level" href="#level-{{ level.code|lower }}">
-        <small>{{ forloop.counter|stringformat:"02d" }} / {{ level.name|upper }}</small>
-        <h3>{{ level.code }}</h3>
-        <p>{{ level.description }}</p>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="levels-detail-title">
+<section class="section" id="levels" aria-labelledby="levels-detail-title">
   <div class="section-head" data-reveal>
     <div><div class="section-label">Three examinations, one place</div><h2 id="levels-detail-title">What each level includes.</h2></div>
     <p>Every account belongs to one level, so you only see what is relevant to your own examination.</p>
