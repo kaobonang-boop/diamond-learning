@@ -21,6 +21,11 @@ PHOTO = {
     "Hospitality and Tourism Studies": "hospitality",
 }
 
+# Where a level needs its own picture for the same subject name: (level code, subject name) -> key.
+PHOTO_BY_LEVEL = {
+    ("BGCSE", "Setswana"): "setswana-dance",
+}
+
 # English first, then Mathematics, then the sciences, then everything else A to Z.
 _FIRST = [
     "English", "English Language",
@@ -31,8 +36,8 @@ _FIRST = [
 _RANK = {name: i for i, name in enumerate(_FIRST)}
 
 
-def photo_for(name):
-    return PHOTO.get(name)
+def photo_for(name, level_code=None):
+    return PHOTO_BY_LEVEL.get((level_code, name)) or PHOTO.get(name)
 
 
 def sort_subjects(subjects):

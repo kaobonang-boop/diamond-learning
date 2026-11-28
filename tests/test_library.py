@@ -217,10 +217,17 @@ class SubjectPhotosAndOrderTests(DiamondTestCase):
         from apps.academics.subject_art import photo_for
         root = Path(settings.BASE_DIR) / "static" / "img" / "subjects"
         for s in Subject.objects.filter(level__in=[self.jce, self.bgcse]):
-            key = photo_for(s.name)
+            key = photo_for(s.name, s.level.code)
             self.assertTrue(key, f"no photo mapped for {s}")
             self.assertTrue((root / f"{key}.jpg").exists(), f"missing file for {s}")
 
     def test_level_page_shows_photos(self):
         page = self.client.get(reverse("core:level", args=["JCE"]))
         self.assertContains(page, "img/subjects/english")
+
+
+class SetswanaPhotoPerLevelTests(TestCase):
+    def test_bgce_setswana_uses_its_own_photo(self):
+        from apps.academics.subject_art import photo_for
+        self.assertEqual(photo_for("Setswana", "JCE"), "setswana")
+        self.assertEqual(photo_for("Setswana", "BGCSE"), "setswana-dance")
