@@ -239,8 +239,6 @@ class HomePageSectionsTests(DiamondTestCase):
         page = self.client.get(reverse("core:home"))
         self.assertContains(page, "hero-picks")
         self.assertContains(page, "subject-picker--strip")
-        self.assertContains(page, "img/levels/jce")
-        self.assertContains(page, "img/levels/bgcse")
         self.assertContains(page, "step-icon")
 
     def test_strip_mixes_both_levels_without_repeating_a_photo(self):
@@ -251,8 +249,9 @@ class HomePageSectionsTests(DiamondTestCase):
         keys = [photo_for(s.name, s.level.code) for s in subjects]
         self.assertEqual(len(keys), len(set(keys)))
 
-    def test_level_photo_files_exist(self):
+    def test_level_photo_files_exist_for_every_mapped_level(self):
         from pathlib import Path
         from django.conf import settings
-        for key in ("jce", "bgcse"):
+        from apps.academics.subject_art import LEVEL_PHOTO
+        for key in LEVEL_PHOTO.values():
             self.assertTrue((Path(settings.BASE_DIR) / "static" / "img" / "levels" / f"{key}.jpg").exists())

@@ -52,8 +52,10 @@ def sort_subjects(subjects):
     return sorted(subjects, key=lambda s: (s.level.order, _RANK.get(s.name, len(_FIRST)), s.name))
 
 
-# Hands-only photos for the level panels on the home page (static/img/levels/<key>.jpg).
-LEVEL_PHOTO = {"JCE": "jce", "BGCSE": "bgcse"}
+# Photos for the level panels on the home page (static/img/levels/<key>.jpg).
+# Empty until real photos of students in the right school uniforms are supplied; add "JCE": "jce" and
+# "BGCSE": "bgcse" together with static/img/levels/jce.jpg and bgcse.jpg to bring the faded panel photos back.
+LEVEL_PHOTO = {}
 
 
 def strip_subjects(levels, limit=14):
