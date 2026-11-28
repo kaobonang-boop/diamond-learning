@@ -209,7 +209,8 @@ class SubjectPhotosAndOrderTests(DiamondTestCase):
         rest = names[9:]
         self.assertEqual(rest, sorted(rest))
         jce = [s.name for s in sort_subjects(Subject.objects.select_related("level").filter(level=self.jce, is_active=True))]
-        self.assertEqual(jce[:4], ["English", "Mathematics", "Science", "General Science"])
+        self.assertEqual(jce[:3], ["English", "Mathematics", "Science"])
+        self.assertNotIn("General Science", jce)
 
     def test_every_seeded_subject_has_a_photo_that_exists(self):
         from pathlib import Path
