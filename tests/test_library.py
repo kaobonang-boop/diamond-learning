@@ -141,9 +141,10 @@ class StorageTests(DiamondTestCase):
 
 
 class SubjectVisibilityTests(DiamondTestCase):
-    def test_landing_hides_subjects_library_shows_them(self):
+    def test_landing_shows_subject_strip_and_library_shows_own_level(self):
+        # Subject names are public (the level pages list them); only the resources behind them are gated.
         home = self.client.get(reverse("core:home"))
-        self.assertNotContains(home, "Design and Technology")
+        self.assertContains(home, "subject-picker--strip")
         self.login(self.student)
         lib = self.client.get(reverse("library:home"))
         self.assertContains(lib, "subject-tile")
