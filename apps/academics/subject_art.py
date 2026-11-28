@@ -17,7 +17,7 @@ PHOTO = {
     "Business Studies": "business", "Accounting": "accounting",
     "Design and Technology": "design-technology", "Computer Studies": "computer",
     "Home Economics": "home", "Home Management": "home", "Food and Nutrition": "food", "Fashion and Fabrics": "fashion",
-    "Art": "art", "Art and Design": "art-and-design", "Music": "music", "Physical Education": "physical-education",
+    "Art": "art", "Art and Design": "art-and-design", "Music": "music-piano", "Physical Education": "physical-education",
     "Hospitality and Tourism Studies": "hospitality",
 }
 
@@ -26,7 +26,10 @@ PHOTO_BY_LEVEL = {
     ("BGCSE", "Setswana"): "setswana-basket-2",
     ("JCE", "Agriculture"): "agriculture-vegetables",
     ("BGCSE", "English Language"): "english-writing",
-    ("BGCSE", "French"): "french-baguette",
+    ("BGCSE", "French"): "french-arc",
+    ("BGCSE", "Physical Education"): "pe-football",
+    ("BGCSE", "Mathematics"): "mathematics-shapes",
+    ("JCE", "Music"): "music-flute",
     ("BGCSE", "Religious Education"): "religion-glass",
 }
 

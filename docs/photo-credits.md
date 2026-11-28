@@ -6,7 +6,7 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | File (static/img/subjects/) | Unsplash photo id |
 | --- | --- |
 | accounting.jpg | 1648201637025-1c77b9be3013 |
-| additional-mathematics.jpg | 1764948620396-45f5b5fdd73e |
+| additional-mathematics.jpg | 1770719269462-d3c1ed7e184f |
 | agriculture-crops.jpg | 1560327301-ad5b41c8b575 (BGCSE) |
 | agriculture-vegetables.jpg | 1790540742186-43670d9c773e (JCE) |
 | animal-production.jpg | 1764875485325-6e80cbef6031 |
@@ -33,7 +33,6 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | literature.jpg | 1610116306796-6fea9f4fae38 |
 | mathematics.jpg | 1635372722656-389f87a941b7 |
 | moral-education.jpg | 1614721023496-5bb8a36a88fa |
-| music.jpg | 1461784121038-f088ca1e7714 |
 | physical-education.jpg | 1698671823406-035c77ff6fcd |
 | physics.jpg | 1742400517284-14a4ec01560a |
 | religion.jpg | 1437603568260-1950d3ca6eab |
@@ -46,5 +45,9 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | science-double.jpg | 1742137587512-1276fbcf973c |
 | science-general.jpg | 1761095596584-34731de3e568 |
 | english-writing.jpg | 1455390582262-044cdead277a (BGCSE English Language) |
-| french-baguette.jpg | 1768203630389-6c35ff248f17 (BGCSE French) |
+| french-arc.jpg | 1603378995290-8d4ce0495ddd (BGCSE French) |
+| pe-football.jpg | 1599204606350-d7fb87de75f6 (BGCSE Physical Education) |
+| music-flute.jpg | 1771923654517-9be42eb0e516 (JCE Music) |
+| music-piano.jpg | 1512733596533-7b00ccf8ebaf (BGCSE Music) |
+| mathematics-shapes.jpg | 1655704705321-3ac52dc67f70 (BGCSE Mathematics) |
 | religion-glass.jpg | 1632230997264-b2bfc65cb8b4 (BGCSE Religious Education) |
