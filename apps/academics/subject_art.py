@@ -13,7 +13,7 @@ PHOTO = {
     "Social Studies": "social-studies", "Development Studies": "development-studies", "Geography": "geography", "History": "history",
     "Religious Education": "religion", "Religious and Moral Education": "religion", "Moral Education": "moral-education",
     "Agriculture": "agriculture", "Animal Production": "animal-production", "Field Crop Production": "field-crop", "Horticulture": "horticulture",
-    "Commerce": "commerce", "Commerce and Accounting": "accounting", "Commerce and Office Procedures": "business",
+    "Commerce": "commerce", "Commerce and Accounting": "accounting", "Commerce and Office Procedures": "office-procedures",
     "Business Studies": "business", "Accounting": "accounting",
     "Design and Technology": "design-technology", "Computer Studies": "computer",
     "Home Economics": "home", "Home Management": "home", "Food and Nutrition": "food", "Fashion and Fabrics": "fashion",

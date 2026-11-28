@@ -12,7 +12,8 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | art.jpg | 1613746203812-717e6e5db3da |
 | art-and-design.jpg | 1555942861-769f7774848a |
 | biology.jpg | 1714844437236-de8ef1c7286f |
-| business.jpg | 1709880945165-d2208c6ad2ec |
+| business.jpg | 1758519288905-38b7b00c1023 |
+| office-procedures.jpg | 1544396821-4dd40b938ad3 |
 | chemistry.jpg | 1764504985766-14ea5760a6fa |
 | computer.jpg | 1498050108023-c5249f4df085 |
 | design-technology.jpg | 1633419946251-6d8b5dd33170 |
@@ -36,7 +37,7 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | physics.jpg | 1742400517284-14a4ec01560a |
 | religion.jpg | 1437603568260-1950d3ca6eab |
 | science.jpg | 1617155093730-a8bf47be792d |
-| setswana.jpg | 1646170629004-b3c84a27fc17 |
+| setswana.jpg | Supplied by the site owner (two woven baskets, joined side by side) |
 | social-studies.jpg | 1609052057068-eae83bb9a58d |
 | statistics.jpg | 1727522974621-c64b5ea90c0b |
 | commerce.jpg | 1663154438428-60cdc204f99b |
