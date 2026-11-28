@@ -27,6 +27,7 @@ PHOTO_BY_LEVEL = {
     ("JCE", "Agriculture"): "agriculture-vegetables",
     ("BGCSE", "English Language"): "english-writing",
     ("BGCSE", "French"): "french-baguette",
+    ("BGCSE", "Religious Education"): "religion-glass",
 }
 
 # English first, then Mathematics, then the sciences, then everything else A to Z.
