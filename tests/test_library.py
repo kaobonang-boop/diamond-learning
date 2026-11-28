@@ -1,3 +1,4 @@
+from django.test import SimpleTestCase
 from django.urls import reverse
 
 from apps.dashboard.models import StudentActivity
@@ -226,7 +227,7 @@ class SubjectPhotosAndOrderTests(DiamondTestCase):
         self.assertContains(page, "img/subjects/english")
 
 
-class SetswanaPhotoPerLevelTests(TestCase):
+class SetswanaPhotoPerLevelTests(SimpleTestCase):
     def test_bgce_setswana_uses_its_own_photo(self):
         from apps.academics.subject_art import photo_for
         self.assertEqual(photo_for("Setswana", "JCE"), "setswana")
