@@ -51,3 +51,5 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | music-piano.jpg | 1512733596533-7b00ccf8ebaf (BGCSE Music) |
 | mathematics-shapes.jpg | 1655704705321-3ac52dc67f70 (BGCSE Mathematics) |
 | religion-glass.jpg | 1632230997264-b2bfc65cb8b4 (BGCSE Religious Education) |
+| levels/jce.jpg | 1642140027869-03591a109d61 (home page, JCE panel) |
+| levels/bgcse.jpg | 1642140076947-7d410aaaa911 (home page, BGCSE panel) |

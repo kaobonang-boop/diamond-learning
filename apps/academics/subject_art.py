@@ -53,9 +53,9 @@ def sort_subjects(subjects):
 
 
 # Photos for the level panels on the home page (static/img/levels/<key>.jpg).
-# Empty until real photos of students in the right school uniforms are supplied; add "JCE": "jce" and
-# "BGCSE": "bgcse" together with static/img/levels/jce.jpg and bgcse.jpg to bring the faded panel photos back.
-LEVEL_PHOTO = {}
+# Stock photos of students in school uniform (credits in docs/photo-credits.md). Swap for photos of the
+# actual school uniforms by replacing static/img/levels/jce.jpg and bgcse.jpg.
+LEVEL_PHOTO = {"JCE": "jce", "BGCSE": "bgcse"}
 
 
 def strip_subjects(levels, limit=14):
