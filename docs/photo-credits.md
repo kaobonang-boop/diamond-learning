@@ -38,7 +38,7 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | religion.jpg | 1437603568260-1950d3ca6eab |
 | science.jpg | 1617155093730-a8bf47be792d |
 | setswana.jpg | Supplied by the site owner (woven basket, JCE Setswana) |
-| setswana-dance.jpg | 1790316740984-8b16def8b104 (BGCSE Setswana) |
+| setswana-basket-2.jpg | Supplied by the site owner (second woven basket, BGCSE Setswana; placeholder until a Setswana-culture photo is chosen) |
 | social-studies.jpg | 1609052057068-eae83bb9a58d |
 | statistics.jpg | 1727522974621-c64b5ea90c0b |
 | commerce.jpg | 1663154438428-60cdc204f99b |

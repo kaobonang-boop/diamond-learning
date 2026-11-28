@@ -23,7 +23,7 @@ PHOTO = {
 
 # Where a level needs its own picture for the same subject name: (level code, subject name) -> key.
 PHOTO_BY_LEVEL = {
-    ("BGCSE", "Setswana"): "setswana-dance",
+    ("BGCSE", "Setswana"): "setswana-basket-2",
 }
 
 # English first, then Mathematics, then the sciences, then everything else A to Z.

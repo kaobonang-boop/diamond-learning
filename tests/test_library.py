@@ -231,4 +231,4 @@ class SetswanaPhotoPerLevelTests(SimpleTestCase):
     def test_bgce_setswana_uses_its_own_photo(self):
         from apps.academics.subject_art import photo_for
         self.assertEqual(photo_for("Setswana", "JCE"), "setswana")
-        self.assertEqual(photo_for("Setswana", "BGCSE"), "setswana-dance")
+        self.assertEqual(photo_for("Setswana", "BGCSE"), "setswana-basket-2")
