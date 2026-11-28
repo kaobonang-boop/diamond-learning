@@ -56,11 +56,10 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 
 ## Home page hero slideshow
 
-Slide 1 is `static/img/hero.jpg` (the original). Slides 2 to 5 are from Pexels (free under the Pexels licence); photo pages are `https://www.pexels.com/photo/<id>/`.
+Slide 1 is `static/img/hero.jpg` (the original). Slides 2 to 4 are from Pexels (free under the Pexels licence); photo pages are `https://www.pexels.com/photo/<id>/`.
 
 | File | Pexels photo id |
 | --- | --- |
-| hero-2.jpg | 30058879 (cropped below the face) |
+| hero-2.jpg | 6550155 (cropped below the face) |
 | hero-3.jpg | 5685817 |
-| hero-4.jpg | 6684219 |
-| hero-5.jpg | 8654754 |
+| hero-4.jpg | 8654754 |
