@@ -53,7 +53,7 @@ def sort_subjects(subjects):
 
 
 # Photos for the level panels on the home page (static/img/levels/<key>.jpg).
-# Edited stock photos of students in school uniform (see docs/photo-credits.md); replace by overwriting
+# Stock photos (bracelets removed) of students in school uniform (see docs/photo-credits.md); replace by overwriting
 # static/img/levels/jce.jpg and bgcse.jpg.
 LEVEL_PHOTO = {"JCE": "jce", "BGCSE": "bgcse"}
 
