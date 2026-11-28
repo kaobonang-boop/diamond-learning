@@ -53,8 +53,8 @@ def sort_subjects(subjects):
 
 
 # Photos for the level panels on the home page (static/img/levels/<key>.jpg).
-# Stock photos of students in school uniform (credits in docs/photo-credits.md). Swap for photos of the
-# actual school uniforms by replacing static/img/levels/jce.jpg and bgcse.jpg.
+# AI-generated images of students in school uniform (see docs/photo-credits.md); replace by overwriting
+# static/img/levels/jce.jpg and bgcse.jpg.
 LEVEL_PHOTO = {"JCE": "jce", "BGCSE": "bgcse"}
 
 
