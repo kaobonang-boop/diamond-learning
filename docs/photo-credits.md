@@ -53,3 +53,14 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | religion-glass.jpg | 1632230997264-b2bfc65cb8b4 (BGCSE Religious Education) |
 | levels/jce.jpg | Stock photo id 1642140027869-03591a109d61 (Unsplash) (cropped below the face, bracelet removed) |
 | levels/bgcse.jpg | Stock photo id 1642140076947-7d410aaaa911 (Unsplash) (cropped below the face) |
+
+## Home page hero slideshow (static/img/hero-2.jpg to hero-5.jpg)
+
+All from Pexels (free under the Pexels licence); photo pages are `https://www.pexels.com/photo/<id>/`.
+
+| File | Pexels photo id |
+| --- | --- |
+| hero-2.jpg | 34162714 |
+| hero-3.jpg | 6550161 |
+| hero-4.jpg | 9159000 |
+| hero-5.jpg | 9158370 |
