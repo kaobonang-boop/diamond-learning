@@ -240,6 +240,7 @@ class HomePageSectionsTests(DiamondTestCase):
     def test_visitor_sees_level_buttons_strip_and_level_photos(self):
         page = self.client.get(reverse("core:home"))
         self.assertContains(page, "hero-picks")
+        self.assertContains(page, "data-slides")
         self.assertContains(page, "subject-picker--strip")
         self.assertContains(page, "step-icon")
 

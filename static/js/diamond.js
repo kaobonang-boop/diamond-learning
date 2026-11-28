@@ -105,6 +105,20 @@
     });
   }
 
+  function setupSlides() {
+    var box = document.querySelector("[data-slides]");
+    if (!box) return;
+    var slides = box.querySelectorAll(".hero-slide");
+    if (slides.length < 2) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var i = 0;
+    setInterval(function () {
+      slides[i].classList.remove("is-active");
+      i = (i + 1) % slides.length;
+      slides[i].classList.add("is-active");
+    }, 5500);
+  }
+
   root.classList.remove("no-js");
   root.classList.add("js");
   document.addEventListener("DOMContentLoaded", function () {
@@ -114,5 +128,6 @@
     setupAutoSubmit();
     setupBars();
     setupReveal();
+    setupSlides();
   });
 })();

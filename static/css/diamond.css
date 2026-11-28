@@ -72,7 +72,7 @@ button.linklike{background:none;border:0;padding:0;font:inherit;font-weight:600;
 .textlink--dark:hover{color:var(--navy)}
 
 /* ---------- landing: hero (Concept 02) ---------- */
-.hero{background:var(--navy);color:#fff;min-height:780px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;padding:72px var(--gutter) 66px;gap:4vw}
+.hero{background:var(--navy);color:#fff;min-height:820px;position:relative;overflow:hidden;display:grid;grid-template-columns:.86fr 1.14fr;padding:72px var(--gutter) 66px;gap:4vw}
 .hero:after{content:"";position:absolute;width:620px;height:620px;border:1px solid rgba(69,174,226,.16);border-radius:50%;right:29%;top:-260px;pointer-events:none}
 .hero-copy{position:relative;z-index:2;align-self:center;padding:10px 0 35px}
 .eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:3px;color:#6fc9ef;font-weight:700;margin-bottom:28px;display:flex;align-items:center;gap:13px}
@@ -81,10 +81,13 @@ button.linklike{background:none;border:0;padding:0;font:inherit;font-weight:600;
 .hero h1 em{font-style:normal;color:var(--sky)}
 .hero-copy p{font-size:18px;line-height:1.8;color:#c0ccda;max-width:470px;margin:0 0 35px}
 .actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.hero-visual{position:relative;min-height:500px;align-self:center}
-.photo-frame{position:absolute;inset:10px 0 30px 5%;overflow:hidden;background:#172c44}
+.hero-visual{position:relative;min-height:660px;align-self:center}
+.photo-frame{position:absolute;inset:0 0 24px 3%;overflow:hidden;background:#172c44}
 .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:saturate(.82);animation:photoIn 1.2s var(--ease) both}
 .photo-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,15,31,.68))}
+.hero-slides{position:absolute;inset:0}
+.photo-frame .hero-slide{position:absolute;inset:0;object-position:center 60%;opacity:0;transition:opacity 1.6s ease;animation:none}
+.photo-frame .hero-slide.is-active{opacity:1;animation:photoIn 1.2s var(--ease) both}
 .photo-frame svg{position:absolute;inset:0;width:100%;height:100%;animation:photoIn 1.2s var(--ease) both}
 .photo-caption{position:absolute;z-index:2;bottom:58px;left:9%;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#fff}
 .photo-index{position:absolute;z-index:2;right:-18px;top:38px;background:var(--blue);color:#fff;padding:17px 20px;font-family:var(--serif);font-size:25px;line-height:1.1;animation:badgeIn .9s .5s var(--ease) both}

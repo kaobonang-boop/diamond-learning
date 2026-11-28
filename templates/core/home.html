@@ -28,8 +28,12 @@
   <div class="hero-visual">
     <div class="side-note" aria-hidden="true">Learn · Prepare · Excel</div>
     <div class="photo-frame">
-      {% if HERO_IMAGE_URL %}
-        <img src="{{ HERO_IMAGE_URL }}" alt="Students studying together" width="1400" height="1000" fetchpriority="high">
+      {% if HERO_SLIDES %}
+        <div class="hero-slides" data-slides>
+          {% for url in HERO_SLIDES %}
+            <img class="hero-slide{% if forloop.first %} is-active{% endif %}" src="{{ url }}" alt="{% if forloop.first %}Students studying in a library{% endif %}" width="1400" height="1100"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+          {% endfor %}
+        </div>
       {% else %}
         <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A faceted diamond">
           <defs>
