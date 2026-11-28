@@ -52,4 +52,4 @@ Each photo's page, with the photographer's name, is at `https://unsplash.com/pho
 | mathematics-shapes.jpg | 1655704705321-3ac52dc67f70 (BGCSE Mathematics) |
 | religion-glass.jpg | 1632230997264-b2bfc65cb8b4 (BGCSE Religious Education) |
 | levels/jce.jpg | Stock photo id 1642140027869-03591a109d61 (Unsplash) (cropped below the face, bracelet removed) |
-| levels/bgcse.jpg | Stock photo id 1642140076947-7d410aaaa911 (Unsplash) (cropped below the face, bracelet removed) |
+| levels/bgcse.jpg | Stock photo id 1642140076947-7d410aaaa911 (Unsplash) (cropped below the face) |
