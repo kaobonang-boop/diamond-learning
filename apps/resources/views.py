@@ -41,7 +41,7 @@ def library(request):
     if level is None and not user.is_staff:
         return redirect("core:home")
     base = _visible(user)
-    subjects = Subject.objects.filter(is_active=True, **({"level": level} if level else {})).order_by("name")
+    subjects = Subject.objects.select_related("level").filter(is_active=True, level__is_active=True, **({"level": level} if level else {})).order_by("name")
     counts = dict(base.values_list("subject_id").annotate(n=Count("pk")))
     subject_cards = [{"subject": s, "count": counts.get(s.pk, 0)} for s in subjects]
     q = request.GET.get("q", "").strip()

@@ -12,12 +12,12 @@
   {% if subject_cards %}
   <h2 class="card-title" data-reveal>Subjects</h2>
   <div class="subject-grid" data-stagger>
-    {% for c in subject_cards %}<a class="subject-tile{% if f.subject == c.subject.pk|stringformat:'s' %} is-active{% endif %}" href="?subject={{ c.subject.pk }}"><span>{{ c.subject.name }}</span><small>{{ c.count }} resource{{ c.count|pluralize }}</small></a>{% endfor %}
+    {% for c in subject_cards %}<a class="subject-tile{% if f.subject == c.subject.pk|stringformat:'s' %} is-active{% endif %}" href="?subject={{ c.subject.pk }}"><span>{{ c.subject.name }}</span><small>{% if not level %}{{ c.subject.level.code }} · {% endif %}{{ c.count }} resource{{ c.count|pluralize }}</small></a>{% endfor %}
   </div>
   {% endif %}
   <form class="filter-bar" method="get" data-autosubmit>
     <input type="search" name="q" value="{{ f.q }}" placeholder="Search by title or subject" aria-label="Search">
-    <select name="subject" aria-label="Subject"><option value="">All subjects</option>{% for s in subjects %}<option value="{{ s.pk }}" {% if f.subject == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+    <select name="subject" aria-label="Subject"><option value="">All subjects</option>{% for s in subjects %}<option value="{{ s.pk }}" {% if f.subject == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}{% if not level %} ({{ s.level.code }}){% endif %}</option>{% endfor %}</select>
     <select name="year" aria-label="Year"><option value="">All years</option>{% for y in years %}<option value="{{ y.year }}" {% if f.year == y.year|stringformat:'s' %}selected{% endif %}>{{ y.year }}</option>{% endfor %}</select>
     <select name="paper" aria-label="Paper"><option value="">Any paper</option>{% for n in paper_numbers %}<option value="{{ n }}" {% if f.paper == n|stringformat:'s' %}selected{% endif %}>Paper {{ n }}</option>{% endfor %}</select>
     <select name="type" aria-label="Resource type"><option value="">All types</option>{% for t in types %}<option value="{{ t.code }}" {% if f.type == t.code %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>

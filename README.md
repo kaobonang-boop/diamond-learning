@@ -1,6 +1,6 @@
 # Diamond Learning
 
-Exam-preparation platform for Botswana students (PSLE, JCE, BGCSE): level-restricted library of papers, mark schemes and notes with a built-in PDF viewer, monthly subscriptions capped at the exam period, and a staff area.
+Exam-preparation platform for Botswana students (JCE, BGCSE): level-restricted library of papers, mark schemes and notes with a built-in PDF viewer, monthly subscriptions capped at the exam period, and a staff area.
 
 Stack: Django 6.1, PostgreSQL, WhiteNoise, gunicorn, self-hosted PDF.js. No third-party scripts, fonts or CDNs.
 
