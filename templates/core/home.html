@@ -92,7 +92,7 @@
   </div>
   {% for level in levels %}
     <article class="level-detail" id="level-{{ level.code|lower }}" data-reveal>
-      {% with photo=level|level_photo %}{% if photo %}<img class="level-detail__photo" src="{{ photo }}" alt="" width="1000" height="667" loading="lazy">{% endif %}{% endwith %}
+      {% with photo=level|level_photo %}{% if photo %}<img class="level-detail__photo level-detail__photo--{{ level.code|lower }}" src="{{ photo }}" alt="" width="1000" height="667" loading="lazy">{% endif %}{% endwith %}
       <a class="level-detail__title" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'core:level' level.code %}{% endif %}" aria-label="{% if user.is_authenticated %}Open the library{% else %}See {{ level.code }} subjects{% endif %}: {{ level.name }}">
         <div class="section-label">{{ level.name }}</div>
         <h3>{{ level.code }}</h3>
