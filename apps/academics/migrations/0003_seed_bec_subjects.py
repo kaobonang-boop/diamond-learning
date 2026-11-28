@@ -1,7 +1,7 @@
 """Subjects taken from the Botswana Examinations Council published timetables.
 
 PSLE: 2026 timetable (bec.co.bw, 07.01.2026). BGCSE: 2026 timetable (19.05.26), standard syllabuses only.
-JCE: the 2025 timetable (the 2026 JCE timetable was not found). Check against the current BEC syllabus list.
+JCE: checked against the 2026 JCE final timetable (EA/AA/P03/T02.v2, dated 01 Feb 2026): the same 17 syllabuses.
 Administrators can add, rename or deactivate subjects in /manage/ afterwards. get_or_create: safe to re-run.
 """
 from django.db import migrations
