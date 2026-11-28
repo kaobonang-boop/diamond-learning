@@ -5,7 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
 from apps.academics.models import ExamLevel, Subject
-from apps.academics.subject_art import sort_subjects
+from apps.academics.subject_art import sort_subjects, strip_subjects
 from apps.academics.visibility import levels_for
 from apps.subscriptions.models import SubscriptionPlan
 
@@ -13,7 +13,7 @@ from apps.subscriptions.models import SubscriptionPlan
 def home(request):
     levels = list(levels_for(request.user))
     plans = SubscriptionPlan.objects.filter(is_active=True, level__in=levels).select_related("level")
-    return render(request, "core/home.html", {"levels": levels, "plans": plans})
+    return render(request, "core/home.html", {"levels": levels, "plans": plans, "strip": strip_subjects(levels)})
 
 
 def health(request):

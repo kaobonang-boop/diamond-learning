@@ -50,3 +50,31 @@ def photo_for(name, level_code=None):
 def sort_subjects(subjects):
     """Order subjects: English, Mathematics, sciences, then the rest alphabetically (level first when mixed)."""
     return sorted(subjects, key=lambda s: (s.level.order, _RANK.get(s.name, len(_FIRST)), s.name))
+
+
+# Hands-only photos for the level panels on the home page (static/img/levels/<key>.jpg).
+LEVEL_PHOTO = {"JCE": "jce", "BGCSE": "bgcse"}
+
+
+def strip_subjects(levels, limit=14):
+    """A mixed, photo-bearing selection of subjects for the home page strip.
+
+    Takes each level's subjects in display order and alternates between levels, so a visitor
+    sees both JCE and BGCSE; skips a subject whose photo is already in the strip.
+    """
+    from itertools import zip_longest
+    from apps.academics.models import Subject
+    per_level = []
+    for level in levels:
+        subjects = sort_subjects(Subject.objects.select_related("level").filter(level=level, is_active=True))
+        per_level.append(subjects)
+    chosen, seen = [], set()
+    for group in zip_longest(*per_level):
+        for subject in group:
+            if subject is None:
+                continue
+            key = photo_for(subject.name, subject.level.code)
+            if key and key not in seen:
+                seen.add(key)
+                chosen.append(subject)
+    return chosen[:limit]

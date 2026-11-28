@@ -232,3 +232,27 @@ class SetswanaPhotoPerLevelTests(SimpleTestCase):
         from apps.academics.subject_art import photo_for
         self.assertEqual(photo_for("Setswana", "JCE"), "setswana")
         self.assertEqual(photo_for("Setswana", "BGCSE"), "setswana-basket-2")
+
+
+class HomePageSectionsTests(DiamondTestCase):
+    def test_visitor_sees_level_buttons_strip_and_level_photos(self):
+        page = self.client.get(reverse("core:home"))
+        self.assertContains(page, "hero-picks")
+        self.assertContains(page, "subject-picker--strip")
+        self.assertContains(page, "img/levels/jce")
+        self.assertContains(page, "img/levels/bgcse")
+        self.assertContains(page, "step-icon")
+
+    def test_strip_mixes_both_levels_without_repeating_a_photo(self):
+        from apps.academics.subject_art import photo_for, strip_subjects
+        from apps.academics.models import ExamLevel
+        subjects = strip_subjects(list(ExamLevel.objects.filter(is_active=True)))
+        self.assertTrue({"JCE", "BGCSE"} <= {s.level.code for s in subjects})
+        keys = [photo_for(s.name, s.level.code) for s in subjects]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_level_photo_files_exist(self):
+        from pathlib import Path
+        from django.conf import settings
+        for key in ("jce", "bgcse"):
+            self.assertTrue((Path(settings.BASE_DIR) / "static" / "img" / "levels" / f"{key}.jpg").exists())

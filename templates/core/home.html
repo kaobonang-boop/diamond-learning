@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static humanize %}
+{% load static humanize subject_tags %}
 {% block title %}Diamond Learning: Pressure Makes Diamonds{% endblock %}
 
 {% block content %}
@@ -18,6 +18,12 @@
         <a class="textlink" href="#about">Discover Diamond Learning&nbsp; →</a>
       {% endif %}
     </div>
+    {% if not user.is_authenticated %}
+    <div class="hero-picks">
+      <span>Pick your level</span>
+      {% for level in levels %}<a href="{% url 'core:level' level.code %}"><strong>{{ level.code }}</strong><small>{{ level.name }}</small></a>{% endfor %}
+    </div>
+    {% endif %}
   </div>
   <div class="hero-visual">
     <div class="side-note" aria-hidden="true">Learn · Prepare · Excel</div>
@@ -55,9 +61,19 @@
   </div>
 </section>
 
-<section class="intro" id="about">
+<section class="intro intro--sky" id="about">
   <div data-reveal><div class="section-label">A better way to prepare</div><h2>Big goals are built one study session at a time.</h2></div>
   <div class="intro-copy" data-reveal>The right resource at the right time can change how you approach an examination. <strong>Diamond Learning brings essential study materials together</strong> in one organised place, so students can spend less time searching and more time learning.</div>
+</section>
+
+<section class="section section--navy strip" aria-labelledby="strip-title">
+  <div class="section-head" data-reveal>
+    <div><div class="section-label section-label--light">Subjects</div><h2 id="strip-title">Every subject, in one place.</h2></div>
+    <p class="strip-note">Scroll to see some of the subjects you can study.</p>
+  </div>
+  <div class="subject-picker subject-picker--strip" data-reveal>
+    {% for s in strip %}<a href="{% if user.is_authenticated %}{% url 'library:home' %}?subject={{ s.pk }}{% else %}{% url 'core:level' s.level.code %}{% endif %}">{% with photo=s|subject_photo %}{% if photo %}<img src="{{ photo }}" alt="" width="720" height="480" loading="lazy">{% endif %}{% endwith %}<span>{{ s.name }}<small>{{ s.level.code }}</small></span></a>{% endfor %}
+  </div>
 </section>
 
 <section class="section" id="levels" aria-labelledby="levels-detail-title">
@@ -72,6 +88,7 @@
   </div>
   {% for level in levels %}
     <article class="level-detail" id="level-{{ level.code|lower }}" data-reveal>
+      {% with photo=level|level_photo %}{% if photo %}<img class="level-detail__photo" src="{{ photo }}" alt="" width="1000" height="667" loading="lazy">{% endif %}{% endwith %}
       <a class="level-detail__title" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'core:level' level.code %}{% endif %}" aria-label="{% if user.is_authenticated %}Open the library{% else %}See {{ level.code }} subjects{% endif %}: {{ level.name }}">
         <div class="section-label">{{ level.name }}</div>
         <h3>{{ level.code }}</h3>
@@ -84,7 +101,7 @@
   {% endfor %}
 </section>
 
-<section class="section section--mist" aria-labelledby="features-title">
+<section class="section section--sky" aria-labelledby="features-title">
   <div class="section-head" data-reveal>
     <div><div class="section-label">The platform</div><h2 id="features-title">Everything in its place.</h2></div>
     <p>Built for finding the right paper quickly, then studying it properly.</p>
@@ -104,9 +121,9 @@
     <div><div class="section-label section-label--light">How it works</div><h2 id="how-title">From sign-up to study in three steps.</h2></div>
   </div>
   <ol class="steps" data-stagger>
-    <li><h3>Create your account</h3><p>Register with your email and choose your examination level: JCE or BGCSE.</p></li>
-    <li><h3>Choose how to access</h3><p>Open any resources marked free, or subscribe monthly for full access to your level's library.</p></li>
-    <li><h3>Find and study</h3><p>Search the archive, open papers in the viewer, save what you need and track what you have opened.</p></li>
+    <li><svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="16" r="7"/><path d="M6 40c0-8 6-13 14-13s14 5 14 13"/><path d="M38 14v10M33 19h10"/></svg><h3>Create your account</h3><p>Register with your email and choose your examination level: JCE or BGCSE.</p></li>
+    <li><svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="21" width="32" height="20" rx="3"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="31" r="2.5"/></svg><h3>Choose how to access</h3><p>Open any resources marked free, or subscribe monthly for full access to your level's library.</p></li>
+    <li><svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/><path d="M16 21h10M21 16v10"/></svg><h3>Find and study</h3><p>Search the archive, open papers in the viewer, save what you need and track what you have opened.</p></li>
   </ol>
 </section>
 
