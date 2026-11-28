@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ level.code }} subjects · Diamond Learning{% endblock %}
+{% block content %}
+<section class="gate">
+  <div class="section-label">{{ level.name }}</div>
+  <h1>{{ level.code }} subjects</h1>
+  <p>Pick a subject to see what is inside. You will be asked to log in or sign up when you open it.</p>
+  <div class="subject-picker">
+    {% for s in subjects %}<a href="{% url 'core:subject' level.code s.slug %}">{{ s.name }}</a>{% empty %}<p>Subjects for {{ level.code }} are being added.</p>{% endfor %}
+  </div>
+  <small style="margin-top:34px">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>. New here? <a href="{% url 'accounts:register' %}?level={{ level.code }}">Sign up</a>.</small>
+</section>
+{% endblock %}

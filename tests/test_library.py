@@ -163,3 +163,35 @@ class HomeShowsOnlyOwnLevelTests(DiamondTestCase):
         home = self.client.get(reverse("core:home"))
         self.assertContains(home, 'id="level-jce"')
         self.assertContains(home, 'id="level-bgcse"')
+
+
+class PublicLevelAndSubjectFlowTests(DiamondTestCase):
+    def test_visitor_can_browse_a_level_without_an_account(self):
+        page = self.client.get(reverse("core:level", args=["JCE"]))
+        self.assertContains(page, "Mathematics")
+        self.assertNotContains(page, "Additional Mathematics")
+
+    def test_subject_gate_offers_both_log_in_and_sign_up(self):
+        gate = self.client.get(reverse("core:subject", args=["JCE", "mathematics"]))
+        self.assertContains(gate, reverse("accounts:login"))
+        self.assertContains(gate, reverse("accounts:register"))
+        self.assertContains(gate, ">Log in<")
+        self.assertContains(gate, ">Sign up<")
+
+    def test_signed_in_student_goes_straight_to_the_subject_in_their_library(self):
+        self.login(self.student)  # JCE student
+        r = self.client.get(reverse("core:subject", args=["JCE", "mathematics"]))
+        self.assertRedirects(r, f"{reverse('library:home')}?subject={self.maths_jce.pk}", fetch_redirect_response=False)
+
+    def test_student_of_another_level_is_sent_to_their_own_library(self):
+        self.login(self.student)  # JCE student clicks a BGCSE subject
+        r = self.client.get(reverse("core:subject", args=["BGCSE", "mathematics"]))
+        self.assertRedirects(r, reverse("library:home"), fetch_redirect_response=False)
+
+    def test_login_and_register_keep_the_next_page(self):
+        gate = reverse("core:subject", args=["JCE", "mathematics"])
+        login = self.client.get(reverse("accounts:login"), {"next": gate})
+        self.assertContains(login, f'value="{gate}"')
+        register = self.client.get(reverse("accounts:register"), {"level": "JCE", "next": gate})
+        self.assertContains(register, f'value="{gate}"')
+        self.assertContains(register, "Log in")

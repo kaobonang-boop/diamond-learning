@@ -16,7 +16,7 @@
     {% if resource.user_can_open is False %}
       <a class="button button--ghost button--small" href="{% url 'library:detail' resource.pk %}">Locked</a>
     {% else %}
-      <a class="button button--navy button--small" href="{% url 'library:detail' resource.pk %}">Open <span aria-hidden="true">↗</span></a>
+      <a class="button button--navy button--small" href="{% url 'library:detail' resource.pk %}">Open</a>
     {% endif %}
   </div>
 </article>

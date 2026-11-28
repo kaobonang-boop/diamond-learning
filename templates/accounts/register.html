@@ -3,10 +3,12 @@
 {% block side_title %}Start <em>preparing.</em>{% endblock %}
 {% block side_text %}Choose your examination level once. You will see only the resources that belong to it.{% endblock %}
 {% block card %}
+<nav class="auth-switch" aria-label="Log in or sign up"><a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a><a href="{% url 'accounts:register' %}" aria-current="page">Sign up</a></nav>
 <h2>Create your account</h2>
 <p class="sub">It is free to register. Subscribing is only needed for full access.</p>
 <form method="post" class="form" novalidate>
   {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
   {% include "partials/_form_errors.html" %}
   {% include "partials/_field.html" with field=form.full_name %}
   {% include "partials/_field.html" with field=form.email %}
@@ -17,7 +19,7 @@
   {% include "partials/_field.html" with field=form.password1 %}
   {% include "partials/_field.html" with field=form.password2 %}
   <p class="help">Your level can only be changed by an administrator or when you upgrade to the next level.</p>
-  <div class="form-actions"><button class="button" type="submit">Create account <span aria-hidden="true">↗</span></button></div>
+  <div class="form-actions"><button class="button" type="submit">Sign up</button></div>
 </form>
-<div class="auth-links"><span>Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></span></div>
+<div class="auth-links"><span>Already have an account? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a></span></div>
 {% endblock %}

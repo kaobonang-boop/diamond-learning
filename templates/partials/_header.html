@@ -23,8 +23,8 @@
     {% if user.is_authenticated %}
       <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="linklike" type="submit">Sign out</button></form>
     {% else %}
-      <a class="login" href="{% url 'accounts:login' %}">Sign in</a>
-      <a class="join" href="{% url 'accounts:register' %}">Get started&nbsp; ↗</a>
+      <a class="login" href="{% url 'accounts:login' %}">Log in</a>
+      <a class="join" href="{% url 'accounts:register' %}">Sign up</a>
     {% endif %}
   </nav>
 </header>

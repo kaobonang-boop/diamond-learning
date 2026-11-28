@@ -10,10 +10,11 @@
     <p>Preparation changes everything. Find the papers, notes and study resources you need to walk into your next examination with confidence.</p>
     <div class="actions">
       {% if user.is_authenticated and user.is_student %}
-        <a class="button" href="{% url 'library:home' %}">Open your library <span aria-hidden="true">↗</span></a>
+        <a class="button" href="{% url 'library:home' %}">Open your library</a>
         <a class="textlink" href="{% url 'dashboard:home' %}">Go to your dashboard&nbsp; →</a>
       {% else %}
-        <a class="button" href="{% url 'accounts:register' %}">Create your account <span aria-hidden="true">↗</span></a>
+        <a class="button" href="{% url 'accounts:register' %}">Sign up</a>
+        <a class="button button--navy" href="{% url 'accounts:login' %}">Log in</a>
         <a class="textlink" href="#about">Discover Diamond Learning&nbsp; →</a>
       {% endif %}
     </div>
@@ -71,13 +72,13 @@
   </div>
   {% for level in levels %}
     <article class="level-detail" id="level-{{ level.code|lower }}" data-reveal>
-      <a class="level-detail__title" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}" aria-label="{% if user.is_authenticated %}Open the library{% else %}Register for {{ level.code }}{% endif %}: {{ level.name }}">
+      <a class="level-detail__title" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'core:level' level.code %}{% endif %}" aria-label="{% if user.is_authenticated %}Open the library{% else %}See {{ level.code }} subjects{% endif %}: {{ level.name }}">
         <div class="section-label">{{ level.name }}</div>
-        <h3>{{ level.code }} <span class="level-detail__arrow" aria-hidden="true">↗</span></h3>
+        <h3>{{ level.code }}</h3>
       </a>
       <div>
         <p>{{ level.description }}</p>
-        <a class="textlink textlink--dark" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}">{% if user.is_authenticated %}Open the library{% else %}Register for {{ level.code }}{% endif %}&nbsp; →</a>
+        <a class="textlink textlink--dark" href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'core:level' level.code %}{% endif %}">{% if user.is_authenticated %}Open the library{% else %}See {{ level.code }} subjects{% endif %}&nbsp; →</a>
       </div>
     </article>
   {% endfor %}
@@ -122,12 +123,12 @@
           <h3>{{ plan.name }}</h3>
           <div class="price">{{ CURRENCY }} {{ plan.price|floatformat:"-2" }} <span>/ {% if plan.months == 1 %}month{% else %}{{ plan.months }} months{% endif %}</span></div>
           {% if plan.description %}<p class="muted">{{ plan.description }}</p>{% endif %}
-          <a class="button button--navy button--small" href="{% if user.is_authenticated %}{% url 'subscriptions:overview' %}{% else %}{% url 'accounts:register' %}?level={{ plan.level.code }}{% endif %}">{% if user.is_authenticated %}View plans{% else %}Get started{% endif %} <span aria-hidden="true">↗</span></a>
+          <a class="button button--navy button--small" href="{% if user.is_authenticated %}{% url 'subscriptions:overview' %}{% else %}{% url 'accounts:register' %}?level={{ plan.level.code }}{% endif %}">{% if user.is_authenticated %}View plans{% else %}Get started{% endif %}</a>
         </div>
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty" data-reveal><h3>Plans are being finalised.</h3><p>Monthly plans for each level will appear here as soon as they are published. You can create an account now.</p><a class="button" href="{% url 'accounts:register' %}">Create your account <span aria-hidden="true">↗</span></a></div>
+    <div class="empty" data-reveal><h3>Plans are being finalised.</h3><p>Monthly plans for each level will appear here as soon as they are published. You can create an account now.</p><a class="button" href="{% url 'accounts:register' %}">Create your account</a></div>
   {% endif %}
 </section>
 

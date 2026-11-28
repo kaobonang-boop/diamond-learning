@@ -37,8 +37,8 @@ def register(request):
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         record(user, StudentActivity.Action.LOGIN)
         messages.success(request, f"Welcome to Diamond Learning, {user.get_short_name()}.")
-        return redirect("dashboard:home")
-    return render(request, "accounts/register.html", {"form": form})
+        return redirect(_safe_next(request) or "dashboard:home")
+    return render(request, "accounts/register.html", {"form": form, "next": _safe_next(request)})
 
 
 @ratelimit(key="ip", rate="20/15m", method="POST", block=True)

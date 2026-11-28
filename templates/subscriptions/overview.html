@@ -19,7 +19,7 @@
         <h3>{{ r.plan.name }}</h3>
         <div class="price">{{ CURRENCY }} {{ r.plan.price|floatformat:"-2" }} <span>/ {% if r.plan.months == 1 %}month{% else %}{{ r.plan.months }} months{% endif %}</span></div>
         <p class="muted">Access until {{ r.ends_on|date:"j F Y" }}{% if r.capped %}, the end of the examination period{% endif %}.</p>
-        <form method="post" action="{% url 'payments:checkout' r.plan.pk %}">{% csrf_token %}<button class="button button--navy button--small" type="submit">{% if current %}Extend{% else %}Subscribe{% endif %} <span aria-hidden="true">↗</span></button></form>
+        <form method="post" action="{% url 'payments:checkout' r.plan.pk %}">{% csrf_token %}<button class="button button--navy button--small" type="submit">{% if current %}Extend{% else %}Subscribe{% endif %}</button></form>
       </div>
       {% endfor %}
     </div>

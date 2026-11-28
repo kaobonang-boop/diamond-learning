@@ -3,6 +3,6 @@
 {% block content %}
 <section class="page-hero"><div class="crumbs"><a href="{% url 'library:home' %}">Library</a> / {{ resource.subject.name }}</div><h1>{{ resource.title }}</h1></section>
 <div class="page-body page-body--narrow">
-  <div class="empty"><h3>This resource needs an active subscription</h3><p>Subscribe to open every {{ resource.subject.level.code }} resource, or look for items marked Free.</p><a class="button" href="{% url 'subscriptions:overview' %}">View plans <span aria-hidden="true">↗</span></a></div>
+  <div class="empty"><h3>This resource needs an active subscription</h3><p>Subscribe to open every {{ resource.subject.level.code }} resource, or look for items marked Free.</p><a class="button" href="{% url 'subscriptions:overview' %}">View plans</a></div>
 </div>
 {% endblock %}

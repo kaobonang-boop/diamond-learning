@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }} · {{ level.code }} · Diamond Learning{% endblock %}
+{% block content %}
+<section class="gate">
+  <div class="section-label"><a href="{% url 'core:level' level.code %}">{{ level.code }}</a> / {{ subject.name }}</div>
+  <h1>{{ subject.name }}</h1>
+  <p>Log in or sign up to open the {{ level.code }} {{ subject.name }} materials.</p>
+  <div class="gate-actions">
+    <a class="button" href="{% url 'accounts:login' %}?next={{ next|urlencode }}">Log in</a>
+    <a class="button button--navy" href="{% url 'accounts:register' %}?level={{ level.code }}&amp;next={{ next|urlencode }}">Sign up</a>
+  </div>
+  <small><strong>Already have an account?</strong> Choose Log in, so you do not create a second one. Sign up is for new students and is free.</small>
+</section>
+{% endblock %}

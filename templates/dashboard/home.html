@@ -33,7 +33,7 @@
   {% if recent %}
     <div class="resource-list" data-stagger>{% for item in recent %}{% include "resources/_resource_row.html" with resource=item.resource %}{% endfor %}</div>
   {% else %}
-    <div class="empty" data-reveal><h3>Nothing opened yet</h3><p>Resources you open will appear here.</p><a class="button" href="{% url 'library:home' %}">Browse the library <span aria-hidden="true">↗</span></a></div>
+    <div class="empty" data-reveal><h3>Nothing opened yet</h3><p>Resources you open will appear here.</p><a class="button" href="{% url 'library:home' %}">Browse the library</a></div>
   {% endif %}
 
   <h2 class="card-title" data-reveal>Saved resources</h2>

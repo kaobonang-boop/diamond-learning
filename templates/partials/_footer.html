@@ -9,7 +9,7 @@
       <h4>Resources</h4>
       <ul>
         {% for level in footer_levels %}
-          <li><a href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'accounts:register' %}?level={{ level.code }}{% endif %}">{{ level.code }}: {{ level.name }}</a></li>
+          <li><a href="{% if user.is_authenticated %}{% url 'library:home' %}{% else %}{% url 'core:level' level.code %}{% endif %}">{{ level.code }}: {{ level.name }}</a></li>
         {% endfor %}
       </ul>
     </div>
