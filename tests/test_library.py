@@ -255,3 +255,8 @@ class HomePageSectionsTests(DiamondTestCase):
         from apps.academics.subject_art import LEVEL_PHOTO
         for key in LEVEL_PHOTO.values():
             self.assertTrue((Path(settings.BASE_DIR) / "static" / "img" / "levels" / f"{key}.jpg").exists())
+
+    def test_feature_boxes_are_links(self):
+        page = self.client.get(reverse("core:home"))
+        self.assertContains(page, '<a class="feature" href="#levels">', count=4)
+        self.assertContains(page, "feature__go")
