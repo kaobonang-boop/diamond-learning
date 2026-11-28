@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load subject_tags %}
 {% block title %}{{ level.code|default:"Library" }} library · Diamond Learning{% endblock %}
 {% block content %}
 <section class="page-hero">
@@ -21,7 +22,7 @@
   {% if subject_cards %}
   <h2 class="card-title" data-reveal>Subjects</h2>
   <div class="subject-grid" data-stagger>
-    {% for c in subject_cards %}<a class="subject-tile{% if f.subject == c.subject.pk|stringformat:'s' %} is-active{% endif %}" href="?subject={{ c.subject.pk }}"><span>{{ c.subject.name }}</span><small>{% if not level %}{{ c.subject.level.code }} · {% endif %}{{ c.count }} resource{{ c.count|pluralize }}</small></a>{% endfor %}
+    {% for c in subject_cards %}<a class="subject-tile{% if f.subject == c.subject.pk|stringformat:'s' %} is-active{% endif %}" href="?subject={{ c.subject.pk }}">{% with photo=c.subject|subject_photo %}{% if photo %}<img src="{{ photo }}" alt="" width="720" height="480" loading="lazy">{% endif %}{% endwith %}<span>{{ c.subject.name }}</span><small>{% if not level %}{{ c.subject.level.code }} · {% endif %}{{ c.count }} resource{{ c.count|pluralize }}</small></a>{% endfor %}
   </div>
   {% endif %}
   <p class="result-meta">{{ total }} resource{{ total|pluralize }}{% if qs %} · <a href="{% url 'library:home' %}">Clear filters</a>{% endif %}</p>

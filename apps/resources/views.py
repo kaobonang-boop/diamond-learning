@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.access import can_access_resource
+from apps.academics.subject_art import sort_subjects
 from apps.academics.models import AcademicYear, Subject
 from apps.dashboard.activity import record
 from apps.dashboard.models import StudentActivity
@@ -41,7 +42,7 @@ def library(request):
     if level is None and not user.is_staff:
         return redirect("core:home")
     base = _visible(user)
-    subjects = Subject.objects.select_related("level").filter(is_active=True, level__is_active=True, **({"level": level} if level else {})).order_by("name")
+    subjects = sort_subjects(Subject.objects.select_related("level").filter(is_active=True, level__is_active=True, **({"level": level} if level else {})))
     counts = dict(base.values_list("subject_id").annotate(n=Count("pk")))
     subject_cards = [{"subject": s, "count": counts.get(s.pk, 0)} for s in subjects]
     q = request.GET.get("q", "").strip()

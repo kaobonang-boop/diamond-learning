@@ -1,0 +1,40 @@
+"""Photo and display order for subjects.
+
+Photos live in static/img/subjects/ (see docs/photo-credits.md). A subject with no entry here
+simply shows a plain tile, so adding a subject in /manage/ never breaks the page.
+"""
+
+PHOTO = {
+    "English": "english", "English Language": "english", "Literature in English": "literature",
+    "Mathematics": "mathematics", "Additional Mathematics": "additional-mathematics", "Statistics": "statistics",
+    "Science": "science", "General Science": "science-general", "Science (Single Award)": "science", "Science (Double Award)": "science-double",
+    "Biology": "biology", "Human and Social Biology": "human-social-biology", "Chemistry": "chemistry", "Physics": "physics",
+    "Setswana": "setswana", "French": "french",
+    "Social Studies": "social-studies", "Development Studies": "development-studies", "Geography": "geography", "History": "history",
+    "Religious Education": "religion", "Religious and Moral Education": "religion", "Moral Education": "moral-education",
+    "Agriculture": "agriculture", "Animal Production": "animal-production", "Field Crop Production": "field-crop", "Horticulture": "horticulture",
+    "Commerce": "commerce", "Commerce and Accounting": "accounting", "Commerce and Office Procedures": "business",
+    "Business Studies": "business", "Accounting": "accounting",
+    "Design and Technology": "design-technology", "Computer Studies": "computer",
+    "Home Economics": "home", "Home Management": "home", "Food and Nutrition": "food", "Fashion and Fabrics": "fashion",
+    "Art": "art", "Art and Design": "art-and-design", "Music": "music", "Physical Education": "physical-education",
+    "Hospitality and Tourism Studies": "hospitality",
+}
+
+# English first, then Mathematics, then the sciences, then everything else A to Z.
+_FIRST = [
+    "English", "English Language",
+    "Mathematics", "Additional Mathematics",
+    "Science", "General Science", "Science (Single Award)", "Science (Double Award)",
+    "Biology", "Chemistry", "Physics", "Human and Social Biology",
+]
+_RANK = {name: i for i, name in enumerate(_FIRST)}
+
+
+def photo_for(name):
+    return PHOTO.get(name)
+
+
+def sort_subjects(subjects):
+    """Order subjects: English, Mathematics, sciences, then the rest alphabetically (level first when mixed)."""
+    return sorted(subjects, key=lambda s: (s.level.order, _RANK.get(s.name, len(_FIRST)), s.name))

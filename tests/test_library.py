@@ -195,3 +195,32 @@ class PublicLevelAndSubjectFlowTests(DiamondTestCase):
         register = self.client.get(reverse("accounts:register"), {"level": "JCE", "next": gate})
         self.assertContains(register, f'value="{gate}"')
         self.assertContains(register, "Log in")
+
+
+class SubjectPhotosAndOrderTests(DiamondTestCase):
+    def test_english_maths_then_sciences_come_first(self):
+        from apps.academics.subject_art import sort_subjects
+        from apps.academics.models import Subject
+        names = [s.name for s in sort_subjects(Subject.objects.select_related("level").filter(level=self.bgcse, is_active=True))]
+        self.assertEqual(names[:2], ["English Language", "Mathematics"])
+        self.assertEqual(names[2], "Additional Mathematics")
+        self.assertEqual(names[3:9], ["Science (Single Award)", "Science (Double Award)", "Biology", "Chemistry", "Physics", "Human and Social Biology"])
+        rest = names[9:]
+        self.assertEqual(rest, sorted(rest))
+        jce = [s.name for s in sort_subjects(Subject.objects.select_related("level").filter(level=self.jce, is_active=True))]
+        self.assertEqual(jce[:4], ["English", "Mathematics", "Science", "General Science"])
+
+    def test_every_seeded_subject_has_a_photo_that_exists(self):
+        from pathlib import Path
+        from django.conf import settings
+        from apps.academics.models import Subject
+        from apps.academics.subject_art import photo_for
+        root = Path(settings.BASE_DIR) / "static" / "img" / "subjects"
+        for s in Subject.objects.filter(level__in=[self.jce, self.bgcse]):
+            key = photo_for(s.name)
+            self.assertTrue(key, f"no photo mapped for {s}")
+            self.assertTrue((root / f"{key}.jpg").exists(), f"missing file for {s}")
+
+    def test_level_page_shows_photos(self):
+        page = self.client.get(reverse("core:level", args=["JCE"]))
+        self.assertContains(page, "img/subjects/english")

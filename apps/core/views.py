@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
 from apps.academics.models import ExamLevel, Subject
+from apps.academics.subject_art import sort_subjects
 from apps.academics.visibility import levels_for
 from apps.subscriptions.models import SubscriptionPlan
 
@@ -35,7 +36,7 @@ def level_page(request, code):
         if own.pk != level.pk:
             messages.info(request, f"Your account is set to {own.code}, so that is the library you see.")
         return redirect("library:home")
-    subjects = Subject.objects.filter(level=level, is_active=True).order_by("name")
+    subjects = sort_subjects(Subject.objects.select_related("level").filter(level=level, is_active=True))
     return render(request, "core/level.html", {"level": level, "subjects": subjects})
 
 

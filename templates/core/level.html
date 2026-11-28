@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load subject_tags %}
 {% block title %}{{ level.code }} subjects · Diamond Learning{% endblock %}
 {% block content %}
 <section class="gate">
@@ -6,7 +7,7 @@
   <h1>{{ level.code }} subjects</h1>
   <p>Pick a subject to see what is inside. You will be asked to log in or sign up when you open it.</p>
   <div class="subject-picker">
-    {% for s in subjects %}<a href="{% url 'core:subject' level.code s.slug %}">{{ s.name }}</a>{% empty %}<p>Subjects for {{ level.code }} are being added.</p>{% endfor %}
+    {% for s in subjects %}<a href="{% url 'core:subject' level.code s.slug %}">{% with photo=s|subject_photo %}{% if photo %}<img src="{{ photo }}" alt="" width="720" height="480" loading="lazy">{% endif %}{% endwith %}<span>{{ s.name }}</span></a>{% empty %}<p>Subjects for {{ level.code }} are being added.</p>{% endfor %}
   </div>
   <small style="margin-top:34px">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>. New here? <a href="{% url 'accounts:register' %}?level={{ level.code }}">Sign up</a>.</small>
 </section>
