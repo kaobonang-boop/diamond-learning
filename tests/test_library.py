@@ -148,3 +148,18 @@ class SubjectVisibilityTests(DiamondTestCase):
         self.assertContains(lib, "subject-tile")
         self.assertContains(lib, "Design and Technology")
         self.assertNotContains(lib, "Additional Mathematics")  # BGCSE-only, must not appear for a JCE student
+
+
+class HomeShowsOnlyOwnLevelTests(DiamondTestCase):
+    def test_signed_in_student_sees_only_their_level_on_home(self):
+        self.login(self.other)  # the BGCSE student from the shared fixtures
+        home = self.client.get(reverse("core:home"))
+        self.assertContains(home, "What BGCSE includes.")
+        self.assertNotContains(home, 'id="level-jce"')
+        self.assertNotContains(home, "JCE monthly")
+        self.assertContains(home, "BGCSE monthly")
+
+    def test_visitor_sees_both_levels(self):
+        home = self.client.get(reverse("core:home"))
+        self.assertContains(home, 'id="level-jce"')
+        self.assertContains(home, 'id="level-bgcse"')

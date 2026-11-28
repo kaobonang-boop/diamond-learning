@@ -6,7 +6,7 @@ _HERO = "img/hero.jpg"
 
 
 def site(request):
-    from apps.academics.models import ExamLevel
+    from apps.academics.visibility import levels_for
 
     hero = static(_HERO) if finders.find(_HERO) else ""
     return {
@@ -14,5 +14,5 @@ def site(request):
         "HERO_IMAGE_URL": hero,
         "SUPPORT_EMAIL": settings.SUPPORT_EMAIL,
         "CURRENCY": settings.CURRENCY,
-        "footer_levels": ExamLevel.objects.filter(is_active=True),
+        "footer_levels": levels_for(request.user),
     }

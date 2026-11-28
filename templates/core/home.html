@@ -46,7 +46,7 @@
       {% endif %}
       <div class="photo-caption">Built for the next generation</div>
     </div>
-    <div class="photo-index" aria-hidden="true">{{ levels|length|stringformat:"02d" }}<small>exam levels</small></div>
+    <div class="photo-index" aria-hidden="true">{{ levels|length|stringformat:"02d" }}<small>{% if levels|length == 1 %}your level{% else %}exam levels{% endif %}</small></div>
   </div>
   <div class="hero-bottom">
     <span>{% for level in levels %}<strong>{{ level.code }}</strong>{% if not forloop.last %} &nbsp;·&nbsp; {% endif %}{% endfor %}</span>
@@ -61,8 +61,13 @@
 
 <section class="section" id="levels" aria-labelledby="levels-detail-title">
   <div class="section-head" data-reveal>
+    {% if levels|length == 1 %}
+    <div><div class="section-label">Your level</div><h2 id="levels-detail-title">What {{ levels.0.code }} includes.</h2></div>
+    <p>Your account is set to {{ levels.0.code }}, so you only see what is relevant to your own examination.</p>
+    {% else %}
     <div><div class="section-label">Two examinations, one place</div><h2 id="levels-detail-title">What each level includes.</h2></div>
     <p>Every account belongs to one level, so you only see what is relevant to your own examination.</p>
+    {% endif %}
   </div>
   {% for level in levels %}
     <article class="level-detail" id="level-{{ level.code|lower }}" data-reveal>

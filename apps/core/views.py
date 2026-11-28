@@ -2,13 +2,13 @@ from django.db import connection
 from django.http import JsonResponse
 from django.shortcuts import render
 
-from apps.academics.models import ExamLevel
+from apps.academics.visibility import levels_for
 from apps.subscriptions.models import SubscriptionPlan
 
 
 def home(request):
-    levels = list(ExamLevel.objects.filter(is_active=True))
-    plans = SubscriptionPlan.objects.filter(is_active=True, level__is_active=True).select_related("level")
+    levels = list(levels_for(request.user))
+    plans = SubscriptionPlan.objects.filter(is_active=True, level__in=levels).select_related("level")
     return render(request, "core/home.html", {"levels": levels, "plans": plans})
 
 
