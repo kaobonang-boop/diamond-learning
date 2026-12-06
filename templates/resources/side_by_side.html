@@ -19,6 +19,7 @@
     <div class="rd-stage" data-role="stage" tabindex="0"><div class="rd-pages" data-role="pages">{% for n in left_pages %}<div class="rd-page" data-n="{{ n }}"><img data-src="{% url 'library:page' left.pk n %}" alt="{{ left.title }}, page {{ n }}" draggable="false"><div class="rd-cover"></div></div>{% endfor %}</div></div>
     <div class="rd-stage" data-role="stage" tabindex="0"><div class="rd-pages" data-role="pages">{% for n in right_pages %}<div class="rd-page" data-n="{{ n }}"><img data-src="{% url 'library:page' right.pk n %}" alt="{{ right.title }}, page {{ n }}" draggable="false"><div class="rd-cover"></div></div>{% endfor %}</div></div>
   </div>
+  <div class="rd-toast" data-role="toast" hidden>This action is not possible.</div>
   <div class="rd-shield" data-role="shield" hidden><p>Content hidden while this window is not in focus.<br><span>Click here to carry on reading.</span></p></div>
   <p class="rd-note">Licensed to {{ mark }}. Sharing or recording this material is against the terms of use.</p>
 </div>

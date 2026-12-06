@@ -227,23 +227,17 @@ def _mark_text(user):
 
 
 def _watermark(img, text):
+    """A small, quiet mark in two corners naming the student, so a leaked copy can be traced without spoiling reading."""
     from PIL import Image, ImageDraw, ImageFont
     w, h = img.size
-    font = ImageFont.load_default(size=max(14, w // 62))
-    layer = Image.new("RGBA", (int(w * 1.5), int(h * 1.5)), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    step_y, step_x = max(90, h // 9), int(font.getlength(text)) + 70
-    for row, y in enumerate(range(0, layer.height, step_y)):
-        for x in range(-step_x + (row % 2) * step_x // 2, layer.width, step_x):
-            d.text((x, y), text, font=font, fill=(20, 40, 80, 46))
-    layer = layer.rotate(28, resample=Image.BICUBIC, expand=False)
-    left, top = (layer.width - w) // 2, (layer.height - h) // 2
     img = img.convert("RGBA")
-    img.alpha_composite(layer.crop((left, top, left + w, top + h)))
-    d = ImageDraw.Draw(img)
-    foot = ImageFont.load_default(size=max(11, w // 90))
-    d.text((12, h - foot.size - 8), "Diamond Learning · " + text, font=foot, fill=(20, 40, 80, 120))
-    return img.convert("RGB")
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    font = ImageFont.load_default(size=max(10, w // 105))
+    tw = int(font.getlength(text))
+    d.text((w - tw - 14, h - font.size - 10), text, font=font, fill=(60, 70, 90, 95))
+    d.text((14, 8), text, font=font, fill=(60, 70, 90, 38))
+    return Image.alpha_composite(img, layer).convert("RGB")
 
 
 @login_required

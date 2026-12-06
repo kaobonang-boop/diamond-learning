@@ -28,7 +28,6 @@
     {% if resource.is_hosted_video %}
       <div class="rd-video">
         <video controls controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback playsinline preload="metadata" src="{% url 'library:video' resource.pk %}"></video>
-        <div class="rd-vmark" aria-hidden="true"><span>{{ mark }}</span></div>
       </div>
       {% if resource.description %}<p class="rd-desc">{{ resource.description }}</p>{% endif %}
     {% else %}
@@ -37,8 +36,9 @@
       </div>
     {% endif %}
   </div>
+  <div class="rd-toast" data-role="toast" hidden>This action is not possible.</div>
   <div class="rd-shield" data-role="shield" hidden><p>Content hidden while this window is not in focus.<br><span>Click here to carry on reading.</span></p></div>
-  <p class="rd-note">Licensed to {{ mark }}. Sharing or recording this material is against the terms of use.</p>
+  {% if not resource.is_hosted_video %}<p class="rd-note">Licensed to {{ mark }}. Sharing or recording this material is against the terms of use.</p>{% endif %}
 </div>
 <script src="{% static 'js/reader.js' %}"></script>
 </body>

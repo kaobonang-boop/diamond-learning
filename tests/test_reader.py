@@ -133,8 +133,8 @@ class HostedVideoTests(DiamondTestCase):
         self.login(self.other)
         r = self.client.get(reverse("library:detail", args=[self.vid.pk]))
         self.assertContains(r, "nodownload")
-        self.assertContains(r, "rd-vmark")
-        self.assertContains(r, "bgcse@example.com")
+        self.assertNotContains(r, "rd-vmark")
+        self.assertNotContains(r, "bgcse@example.com")  # no student name on the video
         self.assertTrue(self.vid.is_video and self.vid.is_hosted_video)
 
     def test_stream_supports_ranges(self):

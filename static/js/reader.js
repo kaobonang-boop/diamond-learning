@@ -12,6 +12,13 @@
   var pageEl = root.querySelector('[data-role="page"]');
   var zoom = 1;
 
+  var toast = root.querySelector('[data-role="toast"]'), toastTimer;
+  function refuse() {
+    if (!toast) return;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 2200);
+  }
   function hide() { if (shield) shield.hidden = false; root.classList.add("rd--hidden"); }
   function show() { if (shield) shield.hidden = true; root.classList.remove("rd--hidden"); }
   document.addEventListener("visibilitychange", function () { if (document.hidden) hide(); });
@@ -20,16 +27,16 @@
   window.addEventListener("focus", function () { setTimeout(function () { if (document.hasFocus() && !document.hidden) show(); }, 150); });
 
   ["contextmenu", "dragstart", "copy", "cut", "selectstart"].forEach(function (ev) {
-    document.addEventListener(ev, function (e) { e.preventDefault(); });
+    document.addEventListener(ev, function (e) { e.preventDefault(); if (ev !== "selectstart" && ev !== "dragstart") refuse(); });
   });
   document.addEventListener("keydown", function (e) {
     var k = (e.key || "").toLowerCase();
     if (k === "printscreen" || k === "meta" && e.shiftKey) {
-      hide();
+      hide(); refuse();
       try { navigator.clipboard.writeText(" "); } catch (_) {}
       return;
     }
-    if ((e.ctrlKey || e.metaKey) && ["s", "p", "c", "a", "u", "x"].indexOf(k) > -1) e.preventDefault();
+    if ((e.ctrlKey || e.metaKey) && ["s", "p", "c", "a", "u", "x"].indexOf(k) > -1) { e.preventDefault(); refuse(); }
     if (e.metaKey && e.shiftKey && ["3", "4", "5", "s"].indexOf(k) > -1) { hide(); e.preventDefault(); }
   });
   document.addEventListener("keyup", function (e) {
