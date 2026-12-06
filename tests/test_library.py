@@ -183,7 +183,7 @@ class PublicLevelAndSubjectFlowTests(DiamondTestCase):
     def test_signed_in_student_goes_straight_to_the_subject_in_their_library(self):
         self.login(self.student)  # JCE student
         r = self.client.get(reverse("core:subject", args=["JCE", "mathematics"]))
-        self.assertRedirects(r, f"{reverse('library:home')}?subject={self.maths_jce.pk}", fetch_redirect_response=False)
+        self.assertRedirects(r, reverse("library:subject", args=[self.maths_jce.pk]), fetch_redirect_response=False)
 
     def test_student_of_another_level_is_sent_to_their_own_library(self):
         self.login(self.student)  # JCE student clicks a BGCSE subject
@@ -278,3 +278,44 @@ class HomePageSectionsTests(DiamondTestCase):
         self.assertLess(names.index("Statistics"), names.index("Accounting"))
         self.assertLess(names.index("Accounting"), names.index("English Language"))
 
+
+
+class SubjectFolderTests(DiamondTestCase):
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.free = cls.make_resource(cls.maths_jce, free=True, title="Free JCE")
+        cls.draft = cls.make_resource(cls.maths_jce, free=True, published=False, title="Draft JCE")
+
+    def test_hub_shows_every_folder_and_counts(self):
+        self.login(self.student)
+        r = self.client.get(reverse("library:subject", args=[self.maths_jce.pk]))
+        self.assertEqual(r.status_code, 200)
+        for name in ("Past papers", "Notes", "Video lectures", "Topic questions", "Syllabus"):
+            self.assertContains(r, name)
+        self.assertContains(r, "Coming soon")
+
+    def test_folder_lists_only_published_items_of_its_types(self):
+        self.login(self.student)
+        folder = {f["slug"]: f for f in __import__("apps.resources.folders", fromlist=["FOLDERS"]).FOLDERS}
+        slug = next(s for s, f in folder.items() if self.free.resource_type.code in f["types"])
+        r = self.client.get(reverse("library:folder", args=[self.maths_jce.pk, slug]))
+        self.assertContains(r, "Free JCE")
+        self.assertNotContains(r, "Draft JCE")
+
+    def test_unknown_folder_is_404(self):
+        self.login(self.student)
+        self.assertEqual(self.client.get(reverse("library:folder", args=[self.maths_jce.pk, "nope"])).status_code, 404)
+
+    def test_other_levels_subject_and_anonymous_are_blocked(self):
+        url = reverse("library:subject", args=[self.maths_bgcse.pk])
+        self.assertEqual(self.client.get(url).status_code, 302)  # anonymous -> login
+        self.login(self.student)  # JCE student
+        self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_video_link_becomes_a_privacy_friendly_embed(self):
+        from apps.resources.models import Resource
+        r = Resource(video_url="https://youtu.be/dQw4w9WgXcQ")
+        self.assertEqual(r.embed_url, "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0")
+        self.assertEqual(Resource(video_url="https://vimeo.com/123456").embed_url, "https://player.vimeo.com/video/123456")
+        self.assertEqual(Resource(video_url="https://example.com/x").embed_url, "")

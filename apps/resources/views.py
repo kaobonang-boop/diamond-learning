@@ -16,6 +16,7 @@ from apps.dashboard.activity import record
 from apps.dashboard.models import StudentActivity
 from apps.subscriptions.services import has_active_subscription
 
+from .folders import BY_SLUG, FOLDERS
 from .models import RecentlyViewedResource, Resource, ResourceType, SavedResource
 
 SORTS = {"newest": ("-year__year", "-created_at"), "oldest": ("year__year", "created_at"), "title": ("title",)}
@@ -77,6 +78,52 @@ def library(request):
         "qs": params.urlencode(), "total": qs.count(),
     }
     return render(request, "resources/library.html", ctx)
+
+
+def _subject_or_404(user, pk):
+    subject = get_object_or_404(Subject.objects.select_related("level"), pk=pk, is_active=True, level__is_active=True)
+    level = _student_level(user)
+    if level is not None and level.pk != subject.level_id:
+        raise Http404
+    if level is None and not user.is_staff:
+        raise Http404
+    return subject
+
+
+@login_required
+def subject_hub(request, pk):
+    """Opening a subject shows its folders: past papers, notes, video lectures, topic questions and so on."""
+    subject = _subject_or_404(request.user, pk)
+    rows = _visible(request.user).filter(subject=subject).values_list("resource_type__code").annotate(n=Count("pk"))
+    per_type = dict(rows)
+    folders = [{**f, "count": sum(per_type.get(t, 0) for t in f["types"])} for f in FOLDERS]
+    return render(request, "resources/subject_hub.html", {"subject": subject, "level": subject.level, "folders": folders,
+                                                          "total": sum(f["count"] for f in folders)})
+
+
+@login_required
+def subject_folder(request, pk, folder):
+    subject = _subject_or_404(request.user, pk)
+    info = BY_SLUG.get(folder)
+    if info is None:
+        raise Http404
+    qs = _visible(request.user).filter(subject=subject, resource_type__code__in=info["types"])
+    items = list(qs.order_by("-year__year", "paper__number", "resource_type__order", "title"))
+    for r in items:
+        r.user_can_open = can_access_resource(request.user, r)
+    groups = []
+    if folder == "past-papers":
+        for r in items:
+            y = r.year.year if r.year_id else None
+            if not groups or groups[-1]["year"] != y:
+                groups.append({"year": y, "papers": []})
+            n = r.paper.number if r.paper_id else None
+            if not groups[-1]["papers"] or groups[-1]["papers"][-1]["number"] != n:
+                groups[-1]["papers"].append({"number": n, "items": []})
+            groups[-1]["papers"][-1]["items"].append(r)
+    return render(request, "resources/subject_folder.html", {
+        "subject": subject, "level": subject.level, "folder": info, "items": items, "groups": groups,
+        "subscribed": has_active_subscription(request.user)})
 
 
 def _open_or_404(request, pk):

@@ -47,7 +47,8 @@ class Resource(models.Model):
     resource_type = models.ForeignKey(ResourceType, on_delete=models.PROTECT, related_name="resources")
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
-    file = models.FileField(upload_to=document_path, storage=private_storage, validators=[validate_pdf])
+    file = models.FileField(upload_to=document_path, storage=private_storage, validators=[validate_pdf], blank=True)
+    video_url = models.URLField(blank=True, help_text="For video lectures: the YouTube or Vimeo link (use the share link).")
     file_size = models.PositiveBigIntegerField(default=0, editable=False)
     is_published = models.BooleanField(default=False)
     is_free = models.BooleanField(
@@ -79,11 +80,28 @@ class Resource(models.Model):
 
     @property
     def file_format(self):
-        return "PDF"
+        return "Video" if self.video_url and not self.file else "PDF"
+
+    @property
+    def is_video(self):
+        return bool(self.video_url) and not self.file
+
+    @property
+    def embed_url(self):
+        """A privacy-friendly embeddable address for a YouTube or Vimeo share link, or "" if unrecognised."""
+        import re
+        u = self.video_url or ""
+        m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/))([\w-]{11})", u)
+        if m:
+            return f"https://www.youtube-nocookie.com/embed/{m.group(1)}?rel=0"
+        m = re.search(r"vimeo\.com/(?:video/)?(\d+)", u)
+        return f"https://player.vimeo.com/video/{m.group(1)}" if m else ""
 
     def clean(self):
         if self.paper_id and self.subject_id and self.paper.subject_id != self.subject_id:
             raise ValidationError({"paper": "This paper belongs to a different subject."})
+        if not self.file and not self.video_url:
+            raise ValidationError("Add a PDF file, or a video link for a video lecture.")
 
     def save(self, *args, **kwargs):
         if self.paper_id:

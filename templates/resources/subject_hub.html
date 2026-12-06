@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load subject_tags %}
+{% block title %}{{ subject.name }} · {{ level.code }} · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="crumbs"><a href="{% url 'library:home' %}">Library</a> <span aria-hidden="true">/</span> {{ level.code }}</div>
+  <div class="eyebrow">{{ level.code }} · {{ level.name }}</div>
+  <h1>{{ subject.name }}</h1>
+  <p>Everything for {{ level.code }} {{ subject.name }} in one place. Pick a folder to start.</p>
+</section>
+<div class="page-body">
+  <div class="folder-grid" data-stagger>
+    {% for f in folders %}<a class="folder-card{% if not f.count %} is-empty{% endif %}" href="{% url 'library:folder' subject.pk f.slug %}">
+      <span class="folder-icon">{% include "resources/_folder_icon.html" with slug=f.slug %}</span>
+      <span class="folder-name">{{ f.title }}</span>
+      <span class="folder-blurb">{{ f.blurb }}</span>
+      <span class="folder-count">{% if f.count %}{{ f.count }} item{{ f.count|pluralize }}{% else %}Coming soon{% endif %}</span>
+    </a>{% endfor %}
+  </div>
+</div>
+{% endblock %}

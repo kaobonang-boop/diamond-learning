@@ -146,6 +146,7 @@ SECURE_CSP = {
     "font-src": [CSP.SELF],
     "connect-src": [CSP.SELF],
     "worker-src": [CSP.SELF, "blob:"],
+    "frame-src": ["https://www.youtube-nocookie.com", "https://player.vimeo.com"],  # video lectures only
     "object-src": [CSP.NONE],
     "base-uri": [CSP.SELF],
     "form-action": [CSP.SELF, *env_list("CSP_FORM_ACTION_EXTRA")],

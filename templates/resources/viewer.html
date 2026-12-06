@@ -3,18 +3,24 @@
 {% block title %}{{ resource.title }} · Diamond Learning{% endblock %}
 {% block content %}
 <section class="page-hero">
-  <div class="crumbs"><a href="{% url 'library:home' %}">Library</a> / {{ resource.subject.name }}{% if resource.year %} / {{ resource.year }}{% endif %}</div>
+  <div class="crumbs"><a href="{% url 'library:home' %}">Library</a> <span aria-hidden="true">/</span> <a href="{% url 'library:subject' resource.subject.pk %}">{{ resource.subject.name }}</a>{% if resource.year %} <span aria-hidden="true">/</span> {{ resource.year }}{% endif %}</div>
   <h1>{{ resource.title }}</h1>
   <div class="actions">
     {% if companion %}<a class="button button--small" href="{% url 'library:side_by_side' resource.pk companion.pk %}">Open with {{ companion.resource_type.name|lower }}</a>{% endif %}
-    <a class="button button--ghost button--small" href="{% url 'library:download' resource.pk %}">Download PDF</a>
+    {% if not resource.is_video %}<a class="button button--ghost button--small" href="{% url 'library:download' resource.pk %}">Download PDF</a>{% endif %}
     {% if user.is_student %}
     <form method="post" action="{% url 'library:save' resource.pk %}">{% csrf_token %}<button class="button button--ghost button--small" type="submit">{% if is_saved %}Remove from saved{% else %}Save{% endif %}</button></form>
     {% endif %}
   </div>
 </section>
 <div class="page-body">
-  {% include "resources/_viewer.html" with src=resource.pk id="a" %}
+  {% if resource.is_video %}
+    {% if resource.embed_url %}<div class="video-frame"><iframe src="{{ resource.embed_url }}" title="{{ resource.title }}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
+    {% else %}<p><a class="button" href="{{ resource.video_url }}" target="_blank" rel="noopener">Watch the video</a></p>{% endif %}
+    {% if resource.description %}<p class="video-desc">{{ resource.description }}</p>{% endif %}
+  {% else %}
+    {% include "resources/_viewer.html" with src=resource.pk id="a" %}
+  {% endif %}
 </div>
 {% endblock %}
 {% block scripts %}<script type="module" src="{% static 'js/viewer.js' %}"></script>{% endblock %}

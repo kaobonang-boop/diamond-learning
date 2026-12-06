@@ -76,7 +76,7 @@
     <p class="strip-note">Scroll to see some of the subjects you can study.</p>
   </div>
   <div class="subject-picker subject-picker--strip" data-reveal>
-    {% for s in strip %}<a href="{% if user.is_authenticated %}{% url 'library:home' %}?subject={{ s.pk }}{% else %}{% url 'core:level' s.level.code %}{% endif %}">{% with photo=s|subject_photo %}{% if photo %}<img src="{{ photo }}" alt="" width="720" height="480" loading="lazy">{% endif %}{% endwith %}<span>{{ s.name }}<small>{{ s.level.code }}</small></span></a>{% endfor %}
+    {% for s in strip %}<a href="{% if user.is_authenticated %}{% url 'library:subject' s.pk %}{% else %}{% url 'core:level' s.level.code %}{% endif %}">{% with photo=s|subject_photo %}{% if photo %}<img src="{{ photo }}" alt="" width="720" height="480" loading="lazy">{% endif %}{% endwith %}<span>{{ s.name }}<small>{{ s.level.code }}</small></span></a>{% endfor %}
   </div>
 </section>
 

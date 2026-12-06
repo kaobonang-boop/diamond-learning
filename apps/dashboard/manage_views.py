@@ -103,14 +103,16 @@ def student_detail(request, pk):
 class ResourceForm(forms.ModelForm):
     class Meta:
         model = Resource
-        fields = ["subject", "paper", "resource_type", "title", "description", "file", "is_published", "is_free"]
+        fields = ["subject", "paper", "resource_type", "title", "description", "file", "video_url", "is_published", "is_free"]
         widgets = {"description": forms.Textarea(attrs={"rows": 3}), "file": forms.FileInput(attrs={"accept": "application/pdf"})}  # plain input: the clearable widget would ask for a public URL
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         if not self.instance._state.adding:
             self.fields["file"].required = False
-            self.fields["file"].help_text = f"Current file: {self.instance.file.name.rsplit('/', 1)[-1]}. Leave empty to keep it."
+            if self.instance.file:
+                self.fields["file"].help_text = f"Current file: {self.instance.file.name.rsplit('/', 1)[-1]}. Leave empty to keep it."
+        self.fields["file"].required = False
         self.fields["paper"].required = False
         self.fields["subject"].label_from_instance = lambda s: f"{s.level.code}: {s.name}"
         self.fields["paper"].label_from_instance = lambda p: f"{p.subject.level.code} {p.subject.name} {p.year} Paper {p.number}"
@@ -121,6 +123,13 @@ class ResourceForm(forms.ModelForm):
         rtype, paper = data.get("resource_type"), data.get("paper")
         if rtype and rtype.is_paper_related and not paper:
             self.add_error("paper", f"{rtype.name} must be linked to a paper.")
+        has_file = bool(data.get("file")) or bool(self.instance and self.instance.file)
+        if rtype and rtype.code == "video-lecture" and not data.get("video_url"):
+            self.add_error("video_url", "A video lecture needs a YouTube or Vimeo link.")
+        elif rtype and rtype.code != "video-lecture" and not has_file:
+            self.add_error("file", "Upload the PDF for this resource.")
+        if data.get("video_url") and "video" in (rtype.code if rtype else "") and not Resource(video_url=data["video_url"]).embed_url:
+            self.add_error("video_url", "Use a YouTube or Vimeo share link.")
         if paper and data.get("subject") and paper.subject_id != data["subject"].pk:
             self.add_error("paper", "This paper belongs to a different subject.")
         return data

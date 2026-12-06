@@ -48,7 +48,7 @@ def subject_page(request, code, slug):
     if user.is_authenticated:
         own = _own_level(user)
         if own is None or own.pk == level.pk:
-            return redirect(f"{reverse('library:home')}?subject={subject.pk}")
+            return redirect("library:subject", pk=subject.pk)
         messages.info(request, f"Your account is set to {own.code}, so that is the library you see.")
         return redirect("library:home")
     here = reverse("core:subject", args=[level.code, subject.slug])

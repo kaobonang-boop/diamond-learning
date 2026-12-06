@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ folder.title }} · {{ subject.name }} · Diamond Learning{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="crumbs"><a href="{% url 'library:home' %}">Library</a> <span aria-hidden="true">/</span> <a href="{% url 'library:subject' subject.pk %}">{{ subject.name }}</a> <span aria-hidden="true">/</span> {{ folder.title }}</div>
+  <div class="eyebrow">{{ level.code }} · {{ subject.name }}</div>
+  <h1>{{ folder.title }}</h1>
+  <p>{{ folder.blurb }}</p>
+</section>
+<div class="page-body">
+  {% if not subscribed and level %}<div class="banner banner--warn"><p>Resources marked <strong>Free</strong> are open to you. <a href="{% url 'subscriptions:overview' %}">Subscribe</a> for the rest of the {{ level.code }} library.</p></div>{% endif %}
+  {% if not items %}
+    <div class="folder-empty"><h2 class="card-title">Coming soon</h2><p>We are adding {{ folder.title|lower }} for {{ subject.name }}. Check back shortly, or <a href="{% url 'library:subject' subject.pk %}">go back to the other folders</a>.</p></div>
+  {% elif groups %}
+    {% for g in groups %}<section class="year-block"><h2 class="year-title">{{ g.year|default:"Undated" }}</h2>
+      {% for p in g.papers %}<div class="paper-block">{% if p.number %}<h3 class="paper-title">Paper {{ p.number }}</h3>{% endif %}
+        <div class="resource-list">{% for resource in p.items %}{% include "resources/_resource_row.html" %}{% endfor %}</div></div>{% endfor %}
+    </section>{% endfor %}
+  {% else %}
+    <div class="resource-list" data-stagger>{% for resource in items %}{% include "resources/_resource_row.html" %}{% endfor %}</div>
+  {% endif %}
+</div>
+{% endblock %}
