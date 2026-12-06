@@ -11,7 +11,18 @@ from apps.accounts.models import StudentProfile, User
 from apps.resources.models import Resource, ResourceType
 from apps.subscriptions.models import SubscriptionPlan
 
-PDF = b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF"
+def _make_pdf(pages=2):
+    import io
+    import pypdfium2 as pdfium
+    doc = pdfium.PdfDocument.new()
+    for _ in range(pages):
+        doc.new_page(400, 560)
+    buf = io.BytesIO()
+    doc.save(buf)
+    return buf.getvalue()
+
+
+PDF = _make_pdf()
 PW = "a-long-test-password-1"
 TMP = tempfile.mkdtemp(prefix="diamond-tests-")
 

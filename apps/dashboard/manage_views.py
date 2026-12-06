@@ -15,7 +15,7 @@ from django.views.decorators.http import require_POST
 from apps.academics.models import AcademicYear, ExamLevel, ExaminationPeriod, Paper, ProgressionRule, Subject
 from apps.accounts.models import StudentProfile, User
 from apps.payments.models import PaymentTransaction
-from apps.resources.models import Resource, ResourceType
+from apps.resources.models import Resource, ResourceType, Topic
 from apps.subscriptions.models import StudentSubscription, SubscriptionPlan
 
 from .audit import log
@@ -103,8 +103,8 @@ def student_detail(request, pk):
 class ResourceForm(forms.ModelForm):
     class Meta:
         model = Resource
-        fields = ["subject", "paper", "resource_type", "title", "description", "file", "video_url", "is_published", "is_free"]
-        widgets = {"description": forms.Textarea(attrs={"rows": 3}), "file": forms.FileInput(attrs={"accept": "application/pdf"})}  # plain input: the clearable widget would ask for a public URL
+        fields = ["subject", "topic", "paper", "resource_type", "title", "description", "file", "video_file", "video_url", "is_published", "is_free"]
+        widgets = {"description": forms.Textarea(attrs={"rows": 3}), "file": forms.FileInput(attrs={"accept": "application/pdf"}), "video_file": forms.FileInput(attrs={"accept": "video/mp4"})}  # plain input: the clearable widget would ask for a public URL
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
@@ -114,6 +114,10 @@ class ResourceForm(forms.ModelForm):
                 self.fields["file"].help_text = f"Current file: {self.instance.file.name.rsplit('/', 1)[-1]}. Leave empty to keep it."
         self.fields["file"].required = False
         self.fields["paper"].required = False
+        self.fields["topic"].required = False
+        self.fields["video_file"].required = False
+        self.fields["topic"].label_from_instance = lambda t: f"{t.subject.level.code} {t.subject.name} · Topic {t.number}: {t.title}"
+        self.fields["topic"].queryset = Topic.objects.select_related("subject__level")
         self.fields["subject"].label_from_instance = lambda s: f"{s.level.code}: {s.name}"
         self.fields["paper"].label_from_instance = lambda p: f"{p.subject.level.code} {p.subject.name} {p.year} Paper {p.number}"
         self.fields["paper"].queryset = Paper.objects.select_related("subject__level", "year")
@@ -124,8 +128,12 @@ class ResourceForm(forms.ModelForm):
         if rtype and rtype.is_paper_related and not paper:
             self.add_error("paper", f"{rtype.name} must be linked to a paper.")
         has_file = bool(data.get("file")) or bool(self.instance and self.instance.file)
-        if rtype and rtype.code == "video-lecture" and not data.get("video_url"):
-            self.add_error("video_url", "A video lecture needs a YouTube or Vimeo link.")
+        has_video = bool(data.get("video_url")) or bool(data.get("video_file")) or bool(self.instance and self.instance.video_file)
+        topic = data.get("topic")
+        if topic and data.get("subject") and topic.subject_id != data["subject"].pk:
+            self.add_error("topic", "This topic belongs to a different subject.")
+        if rtype and rtype.code == "video-lecture" and not has_video:
+            self.add_error("video_url", "A video lecture needs an MP4 upload or a YouTube/Vimeo link.")
         elif rtype and rtype.code != "video-lecture" and not has_file:
             self.add_error("file", "Upload the PDF for this resource.")
         if data.get("video_url") and "video" in (rtype.code if rtype else "") and not Resource(video_url=data["video_url"]).embed_url:
@@ -208,6 +216,7 @@ CRUDS = [
     Crud("plans", SubscriptionPlan, ["level", "name", "description", "price", "months", "is_active"], "Plans", ["level", "name", "price", "months", "is_active"]),
     Crud("subjects", Subject, ["level", "name", "slug", "is_active"], "Subjects", ["level", "name", "is_active"]),
     Crud("years", AcademicYear, ["year"], "Academic years", ["year"]),
+    Crud("topics", Topic, ["subject", "number", "title"], "Topics", ["subject", "number", "title"]),
     Crud("papers", Paper, ["subject", "year", "number", "title"], "Papers", ["subject", "year", "number"]),
     Crud("periods", ExaminationPeriod, ["level", "academic_year", "name", "starts_on", "ends_on"], "Examination periods", ["level", "academic_year", "starts_on", "ends_on"]),
     Crud("rules", ProgressionRule, ["from_level", "to_level", "prompt_text", "is_active"], "Level upgrades", ["from_level", "to_level", "is_active"]),

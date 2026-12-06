@@ -1,8 +1,9 @@
 from django.contrib import admin
 
-from .models import Resource, ResourceType
+from .models import Resource, ResourceType, Topic
 
 admin.site.register(ResourceType)
+admin.site.register(Topic)
 
 
 @admin.register(Resource)

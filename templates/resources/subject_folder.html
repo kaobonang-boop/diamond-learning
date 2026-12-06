@@ -8,7 +8,7 @@
   <p>{{ folder.blurb }}</p>
 </section>
 <div class="page-body">
-  {% if not subscribed and level %}<div class="banner banner--warn"><p>Resources marked <strong>Free</strong> are open to you. <a href="{% url 'subscriptions:overview' %}">Subscribe</a> for the rest of the {{ level.code }} library.</p></div>{% endif %}
+  {% if not subscribed and level %}<div class="banner banner--warn"><p>The first three topics of every subject are <strong>free</strong>. <a href="{% url 'subscriptions:overview' %}">Subscribe</a> to unlock Topic 4 onwards and the rest of the {{ level.code }} library.</p></div>{% endif %}
   {% if not items %}
     <div class="folder-empty"><h2 class="card-title">Coming soon</h2><p>We are adding {{ folder.title|lower }} for {{ subject.name }}. Check back shortly, or <a href="{% url 'library:subject' subject.pk %}">go back to the other folders</a>.</p></div>
   {% elif groups %}
@@ -17,7 +17,10 @@
         <div class="resource-list">{% for resource in p.items %}{% include "resources/_resource_row.html" %}{% endfor %}</div></div>{% endfor %}
     </section>{% endfor %}
   {% else %}
-    <div class="resource-list" data-stagger>{% for resource in items %}{% include "resources/_resource_row.html" %}{% endfor %}</div>
+    {% for g in topic_groups %}<section class="year-block">
+      <h2 class="year-title">{% if g.topic %}Topic {{ g.topic.number }} · {{ g.topic.title }}{% if g.topic.is_free %} <span class="badge badge--ok">Free</span>{% endif %}{% else %}General{% endif %}</h2>
+      <div class="resource-list">{% for resource in g.items %}{% include "resources/_resource_row.html" %}{% endfor %}</div>
+    </section>{% endfor %}
   {% endif %}
 </div>
 {% endblock %}

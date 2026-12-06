@@ -1,0 +1,45 @@
+{% load static %}<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{ resource.title }} · Diamond Learning</title>
+<meta name="theme-color" content="#07152d">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+<link rel="stylesheet" href="{% static 'css/diamond.css' %}">
+</head>
+<body class="reader-body">
+<div class="rd" data-reader data-kind="{% if resource.is_hosted_video %}video{% else %}pages{% endif %}">
+  <header class="rd-bar">
+    <a class="rd-back" href="{% url 'library:subject' resource.subject.pk %}" aria-label="Back to {{ resource.subject.name }}">‹ <span>{{ resource.subject.name }}</span></a>
+    <h1 class="rd-title">{% if resource.topic %}<span>Topic {{ resource.topic.number }}</span> {% endif %}{{ resource.title }}</h1>
+    <div class="rd-controls">
+      {% if not resource.is_hosted_video %}
+      <button type="button" class="vbtn" data-act="zoom-out" aria-label="Zoom out">−</button>
+      <span class="viewer-count" data-role="zoom">100%</span>
+      <button type="button" class="vbtn" data-act="zoom-in" aria-label="Zoom in">+</button>
+      <span class="viewer-count rd-count"><span data-role="page">1</span> / {{ pages|length }}</span>
+      {% endif %}
+      <button type="button" class="vbtn" data-act="fullscreen" aria-label="Full screen">⛶</button>
+    </div>
+  </header>
+  <div class="rd-stage" data-role="stage" tabindex="0">
+    {% if resource.is_hosted_video %}
+      <div class="rd-video">
+        <video controls controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback playsinline preload="metadata" src="{% url 'library:video' resource.pk %}"></video>
+        <div class="rd-vmark" aria-hidden="true"><span>{{ mark }}</span></div>
+      </div>
+      {% if resource.description %}<p class="rd-desc">{{ resource.description }}</p>{% endif %}
+    {% else %}
+      <div class="rd-pages" data-role="pages" data-url="{% url 'library:page' resource.pk 1 %}">
+        {% for n in pages %}<div class="rd-page" data-n="{{ n }}"><img data-src="{% url 'library:page' resource.pk n %}" alt="Page {{ n }} of {{ pages|length }}" draggable="false"><div class="rd-cover"></div></div>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  <div class="rd-shield" data-role="shield" hidden><p>Content hidden while this window is not in focus.<br><span>Click here to carry on reading.</span></p></div>
+  <p class="rd-note">Licensed to {{ mark }}. Sharing or recording this material is against the terms of use.</p>
+</div>
+<script src="{% static 'js/reader.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "level": "BGCSE", "subject": "Mathematics",
+      "topic": {"number": 1, "title": "Types of Numbers"},
+      "type": "notes", "title": "Types of Numbers: Notes",
+      "description": "Natural, whole, integer, rational and irrational numbers, with worked examples and a quick check at the end.",
+      "file": "bgcse-mathematics/001-types-of-numbers-notes.pdf"
+    },
+    {
+      "level": "BGCSE", "subject": "Mathematics",
+      "topic": {"number": 1, "title": "Types of Numbers"},
+      "type": "video-lecture", "title": "Types of Numbers: Video lesson",
+      "description": "A whiteboard walk-through of every kind of number, about 15 minutes. Pause, rewind and rewatch as often as you like.",
+      "video_file": "bgcse-mathematics/001-types-of-numbers-video.mp4"
+    }
+  ]
+}

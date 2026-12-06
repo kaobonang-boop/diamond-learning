@@ -9,9 +9,9 @@
     <h2>Content</h2>
     <a href="{% url 'manage:resources' %}" {% if 'resource' in ns %}aria-current="page"{% endif %}>Resources</a>
     <a href="{% url 'manage:subjects' %}">Subjects</a><a href="{% url 'manage:years' %}">Academic years</a>
-    <a href="{% url 'manage:papers' %}">Papers</a><a href="{% url 'manage:periods' %}">Examination periods</a>
+    <a href="{% url "manage:topics" %}">Topics</a><a href="{% url "manage:papers" %}">Papers</a><a href="{% url 'manage:periods' %}">Examination periods</a>
     <h2>Money</h2>
-    <a href="{% url 'manage:plans' %}">Plans</a><a href="{% url 'manage:payments' %}" {% if ns == 'payments' %}aria-current="page"{% endif %}>Payments</a>
+    <a href="{% url "manage:plans" %}">Plans</a><a href="{% url 'manage:payments' %}" {% if ns == 'payments' %}aria-current="page"{% endif %}>Payments</a>
     <a href="{% url 'manage:rules' %}">Level upgrades</a>
     <h2>System</h2><a href="{% url 'manage:audit' %}" {% if ns == 'audit' %}aria-current="page"{% endif %}>Audit log</a>
   </nav>

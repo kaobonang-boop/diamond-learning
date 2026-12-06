@@ -23,7 +23,7 @@ class AccessTests(DiamondTestCase):
         activate_subscription(sub)
 
     def file(self, r):
-        return self.client.get(reverse("library:file", args=[r.pk]))
+        return self.client.get(reverse("library:page", args=[r.pk, 1]))
 
     def test_anonymous_redirected_to_login(self):
         self.assertEqual(self.file(self.free).status_code, 302)
@@ -32,7 +32,7 @@ class AccessTests(DiamondTestCase):
         self.login(self.student)
         r = self.file(self.free)
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r["Content-Type"], "application/pdf")
+        self.assertEqual(r["Content-Type"], "image/jpeg")
         self.assertIn("no-store", r["Cache-Control"])
         self.assertEqual(r["X-Content-Type-Options"], "nosniff")
 
