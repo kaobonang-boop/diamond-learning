@@ -98,6 +98,42 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Animal Production",
+   "topic": {
+    "number": 1,
+    "title": "Trends in Animal Production"
+   },
+   "type": "notes",
+   "title": "Trends in Animal Production: Notes",
+   "description": "How livestock keeping has developed in Botswana, from traditional herding to commercial production.",
+   "file": "bgcse/animal-production/01-trends-in-animal-production.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Animal Production",
+   "topic": {
+    "number": 2,
+    "title": "Raising Animals"
+   },
+   "type": "notes",
+   "title": "Raising Animals: Notes",
+   "description": "Housing, handling, identification and general management of livestock.",
+   "file": "bgcse/animal-production/02-raising-animals.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Animal Production",
+   "topic": {
+    "number": 3,
+    "title": "Livestock Husbandry Practices"
+   },
+   "type": "notes",
+   "title": "Livestock Husbandry Practices: Notes",
+   "description": "Everyday care routines such as dipping, vaccination, and managing young animals and breeding stock.",
+   "file": "bgcse/animal-production/03-livestock-husbandry-practices.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Biology",
    "topic": {
     "number": 1,
@@ -350,6 +386,114 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Fashion and Fabrics",
+   "topic": {
+    "number": 1,
+    "title": "Fibres, Yarns and Fabrics"
+   },
+   "type": "notes",
+   "title": "Fibres, Yarns and Fabrics: Notes",
+   "description": "Fibre sources and properties, how yarns and fabrics are made, and fabric finishes.",
+   "file": "bgcse/fashion-fabrics/01-fibres-yarns-and-fabrics.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Fashion and Fabrics",
+   "topic": {
+    "number": 2,
+    "title": "Care of Fabrics"
+   },
+   "type": "notes",
+   "title": "Care of Fabrics: Notes",
+   "description": "Laundering, stain removal, reading care labels and reducing pollution from textiles.",
+   "file": "bgcse/fashion-fabrics/02-care-of-fabrics.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Fashion and Fabrics",
+   "topic": {
+    "number": 3,
+    "title": "Sewing Tools and Machines"
+   },
+   "type": "notes",
+   "title": "Sewing Tools and Machines: Notes",
+   "description": "Choosing, using and caring for sewing equipment, and maintaining the sewing machine.",
+   "file": "bgcse/fashion-fabrics/03-sewing-tools-and-machines.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Field Crop Production",
+   "topic": {
+    "number": 1,
+    "title": "Trends of Field Crop Production in Botswana"
+   },
+   "type": "notes",
+   "title": "Trends of Field Crop Production in Botswana: Notes",
+   "description": "Main field crops, farming systems and challenges in Botswana.",
+   "file": "bgcse/field-crop/01-trends-of-field-crop-production.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Field Crop Production",
+   "topic": {
+    "number": 2,
+    "title": "Growth and Development of Plants"
+   },
+   "type": "notes",
+   "title": "Growth and Development of Plants: Notes",
+   "description": "Plant structure, germination, photosynthesis and the growth stages of a crop.",
+   "file": "bgcse/field-crop/02-growth-and-development-of-plants.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Field Crop Production",
+   "topic": {
+    "number": 3,
+    "title": "Propagation of Field Crops"
+   },
+   "type": "notes",
+   "title": "Propagation of Field Crops: Notes",
+   "description": "Sexual and vegetative propagation, seed quality, seed treatment and storage.",
+   "file": "bgcse/field-crop/03-propagation-of-field-crops.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Food and Nutrition",
+   "topic": {
+    "number": 1,
+    "title": "Nutrients and Food Groups"
+   },
+   "type": "notes",
+   "title": "Nutrients and Food Groups: Notes",
+   "description": "Key terms in nutrition, the main nutrient groups, and the food pyramid or plate with indigenous foods.",
+   "file": "bgcse/food-nutrition/01-nutrients.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Food and Nutrition",
+   "topic": {
+    "number": 2,
+    "title": "Diet and Health"
+   },
+   "type": "notes",
+   "title": "Diet and Health: Notes",
+   "description": "How diet affects health, the effects of fast food, and deficiency diseases.",
+   "file": "bgcse/food-nutrition/02-diet-and-health.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Food and Nutrition",
+   "topic": {
+    "number": 3,
+    "title": "Dietary Guidelines and Special Needs"
+   },
+   "type": "notes",
+   "title": "Dietary Guidelines and Special Needs: Notes",
+   "description": "RDA and DRV, nutritional needs at different life stages, and food supplements.",
+   "file": "bgcse/food-nutrition/03-dietary-guidelines-and-special-needs.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Geography",
    "topic": {
     "number": 1,
@@ -422,6 +566,150 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Home Management",
+   "topic": {
+    "number": 1,
+    "title": "The Environment and the Family"
+   },
+   "type": "notes",
+   "title": "The Environment and the Family: Notes",
+   "description": "How families and their environment affect each other.",
+   "file": "bgcse/home-management/01-the-environment.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Home Management",
+   "topic": {
+    "number": 2,
+    "title": "Accommodation"
+   },
+   "type": "notes",
+   "title": "Accommodation: Notes",
+   "description": "Types of housing, choosing and acquiring a home, and planning room layout.",
+   "file": "bgcse/home-management/02-accommodation.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Home Management",
+   "topic": {
+    "number": 3,
+    "title": "Utilities in the Community"
+   },
+   "type": "notes",
+   "title": "Utilities in the Community: Notes",
+   "description": "Water, electricity, gas, solar and other services, and how to choose and use them wisely.",
+   "file": "bgcse/home-management/03-utilities.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Horticulture",
+   "topic": {
+    "number": 1,
+    "title": "Trends of Horticulture in Botswana"
+   },
+   "type": "notes",
+   "title": "Trends of Horticulture in Botswana: Notes",
+   "description": "What horticulture is, its branches, importance and challenges in Botswana.",
+   "file": "bgcse/horticulture/01-trends-of-horticulture-in-botswana.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Horticulture",
+   "topic": {
+    "number": 2,
+    "title": "Plant Growth and Development"
+   },
+   "type": "notes",
+   "title": "Plant Growth and Development: Notes",
+   "description": "How horticultural plants grow, what they need and how conditions are managed.",
+   "file": "bgcse/horticulture/02-plant-growth-and-development.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Horticulture",
+   "topic": {
+    "number": 3,
+    "title": "Propagation of Horticultural Crops"
+   },
+   "type": "notes",
+   "title": "Propagation of Horticultural Crops: Notes",
+   "description": "Growing from seed and by cuttings, layering, grafting and budding, including nursery and seedling care.",
+   "file": "bgcse/horticulture/03-propagation-of-horticultural-crops.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Hospitality and Tourism Studies",
+   "topic": {
+    "number": 1,
+    "title": "The Hospitality and Tourism Industry"
+   },
+   "type": "notes",
+   "title": "The Hospitality and Tourism Industry: Notes",
+   "description": "What hospitality and tourism are, the sectors of the industry and the types of tourist.",
+   "file": "bgcse/hospitality/01-the-hospitality-and-tourism-industry.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Hospitality and Tourism Studies",
+   "topic": {
+    "number": 2,
+    "title": "Impacts of Hospitality and Tourism"
+   },
+   "type": "notes",
+   "title": "Impacts of Hospitality and Tourism: Notes",
+   "description": "The economic, social and environmental effects of tourism, and how to manage them.",
+   "file": "bgcse/hospitality/02-impacts-of-hospitality-and-tourism.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Hospitality and Tourism Studies",
+   "topic": {
+    "number": 3,
+    "title": "Customer Service Excellence"
+   },
+   "type": "notes",
+   "title": "Customer Service Excellence: Notes",
+   "description": "What good service looks like, how to communicate with guests, and how to handle complaints.",
+   "file": "bgcse/hospitality/03-customer-service-excellence.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Human and Social Biology",
+   "topic": {
+    "number": 1,
+    "title": "Characteristics of Living Organisms"
+   },
+   "type": "notes",
+   "title": "Characteristics of Living Organisms: Notes",
+   "description": "The seven life processes that separate living things from non-living things.",
+   "file": "bgcse/human-social-biology/01-characteristics-of-living-organisms.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Human and Social Biology",
+   "topic": {
+    "number": 2,
+    "title": "Organisms Affecting Human Health"
+   },
+   "type": "notes",
+   "title": "Organisms Affecting Human Health: Notes",
+   "description": "Viruses, bacteria, fungi, protozoa, flatworms and insects that cause disease or spread it.",
+   "file": "bgcse/human-social-biology/02-organisms-affecting-human-health.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Human and Social Biology",
+   "topic": {
+    "number": 3,
+    "title": "Cells and Cell Organisation"
+   },
+   "type": "notes",
+   "title": "Cells and Cell Organisation: Notes",
+   "description": "Animal and plant cells, how substances move, and how cells form tissues and organs.",
+   "file": "bgcse/human-social-biology/03-cells-and-cell-organisation.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Literature in English",
    "topic": {
     "number": 1,
@@ -479,6 +767,78 @@
    "title": "Using a Scientific Calculator: Notes",
    "description": "Get quicker and more accurate by using your calculator properly, and know when it can mislead you.",
    "file": "bgcse/mathematics/03-scientific-calculator.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Music",
+   "topic": {
+    "number": 1,
+    "title": "Scales"
+   },
+   "type": "notes",
+   "title": "Scales: Notes",
+   "description": "Major, minor, chromatic and pentatonic scales, and key signatures.",
+   "file": "bgcse/music/01-scales.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Music",
+   "topic": {
+    "number": 2,
+    "title": "Intervals"
+   },
+   "type": "notes",
+   "title": "Intervals: Notes",
+   "description": "Naming, constructing and inverting intervals.",
+   "file": "bgcse/music/02-intervals.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Music",
+   "topic": {
+    "number": 3,
+    "title": "Composing and Arranging"
+   },
+   "type": "notes",
+   "title": "Composing and Arranging: Notes",
+   "description": "How to write an original melody and how to arrange an existing piece.",
+   "file": "bgcse/music/03-composing-and-arranging.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Physical Education",
+   "topic": {
+    "number": 1,
+    "title": "Introduction to Physical Education"
+   },
+   "type": "notes",
+   "title": "Introduction to Physical Education: Notes",
+   "description": "What PE is, its benefits, components, careers and its role in fighting HIV.",
+   "file": "bgcse/physical-education/01-introduction-to-physical-education.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Physical Education",
+   "topic": {
+    "number": 2,
+    "title": "Play, Recreation, Games and Sport"
+   },
+   "type": "notes",
+   "title": "Play, Recreation, Games and Sport: Notes",
+   "description": "How play, recreation, games, sport and leisure differ.",
+   "file": "bgcse/physical-education/02-play-recreation-games-and-sport.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Physical Education",
+   "topic": {
+    "number": 3,
+    "title": "Health and Fitness"
+   },
+   "type": "notes",
+   "title": "Health and Fitness: Notes",
+   "description": "Health-related and skill-related fitness, training principles and the benefits of exercise.",
+   "file": "bgcse/physical-education/03-health-and-fitness.pdf"
   },
   {
    "level": "BGCSE",
