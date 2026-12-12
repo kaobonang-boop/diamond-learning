@@ -1,18 +1,232 @@
 {
-  "items": [
-    {
-      "level": "BGCSE", "subject": "Mathematics",
-      "topic": {"number": 1, "title": "Types of Numbers"},
-      "type": "notes", "title": "Types of Numbers: Notes",
-      "description": "Natural, whole, integer, rational and irrational numbers, with worked examples and a quick check at the end.",
-      "file": "bgcse-mathematics/001-types-of-numbers-notes.pdf"
-    },
-    {
-      "level": "BGCSE", "subject": "Mathematics",
-      "topic": {"number": 1, "title": "Types of Numbers"},
-      "type": "video-lecture", "title": "Types of Numbers: Video lesson",
-      "description": "A whiteboard walk-through of every kind of number, about 15 minutes. Pause, rewind and rewatch as often as you like.",
-      "video_file": "bgcse-mathematics/001-types-of-numbers-video.mp4"
-    }
-  ]
+ "items": [
+  {
+   "level": "BGCSE",
+   "subject": "Mathematics",
+   "topic": {
+    "number": 1,
+    "title": "Types of Numbers"
+   },
+   "type": "notes",
+   "title": "Types of Numbers: Notes",
+   "description": "Natural, whole, integer, rational and irrational numbers, with worked examples and a quick check at the end.",
+   "file": "bgcse-mathematics/001-types-of-numbers-notes.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Mathematics",
+   "topic": {
+    "number": 1,
+    "title": "Types of Numbers"
+   },
+   "type": "video-lecture",
+   "title": "Types of Numbers: Video lesson",
+   "description": "A whiteboard walk-through of every kind of number, about 15 minutes. Pause, rewind and rewatch as often as you like.",
+   "video_file": "bgcse-mathematics/001-types-of-numbers-video.mp4"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Biology",
+   "topic": {
+    "number": 1,
+    "title": "Cell Structure"
+   },
+   "type": "notes",
+   "title": "Cell Structure: Notes",
+   "description": "The parts of plant and animal cells, what each part does, and how to look at cells under a microscope.",
+   "file": "bgcse/biology/01-cell-structure.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Biology",
+   "topic": {
+    "number": 2,
+    "title": "Cell Specialisation and Organisation"
+   },
+   "type": "notes",
+   "title": "Cell Specialisation and Organisation: Notes",
+   "description": "How cells are adapted for particular jobs, and how cells build tissues, organs and organisms.",
+   "file": "bgcse/biology/02-cell-specialisation.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Biology",
+   "topic": {
+    "number": 3,
+    "title": "Movement of Substances In and Out of Cells"
+   },
+   "type": "notes",
+   "title": "Movement of Substances In and Out of Cells: Notes",
+   "description": "Diffusion, osmosis, and active transport: how substances get in and out of cells.",
+   "file": "bgcse/biology/03-movement-of-substances.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Chemistry",
+   "topic": {
+    "number": 1,
+    "title": "Particulate Nature of Matter"
+   },
+   "type": "notes",
+   "title": "Particulate Nature of Matter: Notes",
+   "description": "Everything is made of tiny moving particles. This explains solids, liquids, gases and diffusion.",
+   "file": "bgcse/chemistry/01-particulate-nature-of-matter.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Chemistry",
+   "topic": {
+    "number": 2,
+    "title": "Atomic Structure"
+   },
+   "type": "notes",
+   "title": "Atomic Structure: Notes",
+   "description": "What is inside an atom, how electrons are arranged, and what isotopes are.",
+   "file": "bgcse/chemistry/02-atomic-structure.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Chemistry",
+   "topic": {
+    "number": 3,
+    "title": "The Periodic Table"
+   },
+   "type": "notes",
+   "title": "The Periodic Table: Notes",
+   "description": "How elements are arranged, and the patterns in Group I, Group VII, the transition metals and the noble gases.",
+   "file": "bgcse/chemistry/03-the-periodic-table.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Mathematics",
+   "topic": {
+    "number": 2,
+    "title": "The Four Operations"
+   },
+   "type": "notes",
+   "title": "The Four Operations: Notes",
+   "description": "Add, subtract, multiply and divide with whole numbers, decimals and fractions, in the right order.",
+   "file": "bgcse/mathematics/02-four-operations.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Mathematics",
+   "topic": {
+    "number": 3,
+    "title": "Using a Scientific Calculator"
+   },
+   "type": "notes",
+   "title": "Using a Scientific Calculator: Notes",
+   "description": "Get quicker and more accurate by using your calculator properly, and know when it can mislead you.",
+   "file": "bgcse/mathematics/03-scientific-calculator.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Physics",
+   "topic": {
+    "number": 1,
+    "title": "Length and Time"
+   },
+   "type": "notes",
+   "title": "Length and Time: Notes",
+   "description": "Fundamental quantities, measuring length and time accurately, and finding the period of a pendulum.",
+   "file": "bgcse/physics/01-length-and-time.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Physics",
+   "topic": {
+    "number": 2,
+    "title": "Motion"
+   },
+   "type": "notes",
+   "title": "Motion: Notes",
+   "description": "Speed, velocity and acceleration, how to read motion graphs, and the equations of motion.",
+   "file": "bgcse/physics/02-motion.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Physics",
+   "topic": {
+    "number": 3,
+    "title": "Mass, Weight and Centre of Mass"
+   },
+   "type": "notes",
+   "title": "Mass, Weight and Centre of Mass: Notes",
+   "description": "The difference between mass and weight, inertia, and what makes an object stable.",
+   "file": "bgcse/physics/03-mass-weight-centre-of-mass.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Science (Double Award)",
+   "topic": {
+    "number": 1,
+    "title": "Length and Time"
+   },
+   "type": "notes",
+   "title": "Length and Time: Notes",
+   "description": "Fundamental quantities, measuring length and time accurately, and finding the period of a pendulum.",
+   "file": "bgcse/science-double/01-length-and-time.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Science (Double Award)",
+   "topic": {
+    "number": 2,
+    "title": "Motion"
+   },
+   "type": "notes",
+   "title": "Motion: Notes",
+   "description": "Speed, velocity and acceleration, how to read motion graphs, and the equations of motion.",
+   "file": "bgcse/science-double/02-motion.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Science (Double Award)",
+   "topic": {
+    "number": 3,
+    "title": "Mass, Weight and Centre of Mass"
+   },
+   "type": "notes",
+   "title": "Mass, Weight and Centre of Mass: Notes",
+   "description": "The difference between mass and weight, inertia, and what makes an object stable.",
+   "file": "bgcse/science-double/03-mass-weight-centre-of-mass.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Science (Single Award)",
+   "topic": {
+    "number": 1,
+    "title": "Length and Time"
+   },
+   "type": "notes",
+   "title": "Length and Time: Notes",
+   "description": "Fundamental quantities, measuring length and time accurately, and finding the period of a pendulum.",
+   "file": "bgcse/science-single/01-length-and-time.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Science (Single Award)",
+   "topic": {
+    "number": 2,
+    "title": "Motion"
+   },
+   "type": "notes",
+   "title": "Motion: Notes",
+   "description": "Speed, velocity and acceleration, how to read motion graphs, and the equations of motion.",
+   "file": "bgcse/science-single/02-motion.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Science (Single Award)",
+   "topic": {
+    "number": 3,
+    "title": "Mass and Weight"
+   },
+   "type": "notes",
+   "title": "Mass and Weight: Notes",
+   "description": "The difference between mass and weight, and what inertia is.",
+   "file": "bgcse/science-single/03-mass-and-weight.pdf"
+  }
+ ]
 }
