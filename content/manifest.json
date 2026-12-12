@@ -62,6 +62,42 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Agriculture",
+   "topic": {
+    "number": 1,
+    "title": "Trends of Agriculture"
+   },
+   "type": "notes",
+   "title": "Trends of Agriculture: Notes",
+   "description": "How farming developed from hunting and gathering to commercial farming, and how each stage affected the environment.",
+   "file": "bgcse/agriculture/01-trends-of-agriculture.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Agriculture",
+   "topic": {
+    "number": 2,
+    "title": "Environmental Influences"
+   },
+   "type": "notes",
+   "title": "Environmental Influences: Notes",
+   "description": "How temperature, rainfall, wind, humidity, frost and day length affect crops and animals.",
+   "file": "bgcse/agriculture/02-environmental-influences.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Agriculture",
+   "topic": {
+    "number": 3,
+    "title": "Principles of Land Use"
+   },
+   "type": "notes",
+   "title": "Principles of Land Use: Notes",
+   "description": "Land tenure in Botswana and the eight USDA land capability classes.",
+   "file": "bgcse/agriculture/03-principles-of-land-use.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Biology",
    "topic": {
     "number": 1,
@@ -206,6 +242,114 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Computer Studies",
+   "topic": {
+    "number": 1,
+    "title": "Computer Software"
+   },
+   "type": "notes",
+   "title": "Computer Software: Notes",
+   "description": "Types of software, what systems software does, and the main application packages.",
+   "file": "bgcse/computer-studies/01-software.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Computer Studies",
+   "topic": {
+    "number": 2,
+    "title": "Computer Hardware and the CPU"
+   },
+   "type": "notes",
+   "title": "Computer Hardware and the CPU: Notes",
+   "description": "The physical parts of a computer, and how the CPU processes information.",
+   "file": "bgcse/computer-studies/02-hardware-and-the-cpu.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Computer Studies",
+   "topic": {
+    "number": 3,
+    "title": "Categories of Computers"
+   },
+   "type": "notes",
+   "title": "Categories of Computers: Notes",
+   "description": "Supercomputers, mainframes, personal computers, laptops, tablets and embedded computers compared.",
+   "file": "bgcse/computer-studies/03-categories-of-computers.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Design and Technology",
+   "topic": {
+    "number": 1,
+    "title": "Workshop Safety Precautions"
+   },
+   "type": "notes",
+   "title": "Workshop Safety Precautions: Notes",
+   "description": "Hazards in the workshop and how to control them.",
+   "file": "bgcse/design-technology/01-safety-precautions.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Design and Technology",
+   "topic": {
+    "number": 2,
+    "title": "First Aid in the Workshop"
+   },
+   "type": "notes",
+   "title": "First Aid in the Workshop: Notes",
+   "description": "How to treat cuts, bruises, burns and electric shock, and how to prevent infection.",
+   "file": "bgcse/design-technology/02-first-aid.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Design and Technology",
+   "topic": {
+    "number": 3,
+    "title": "Timber"
+   },
+   "type": "notes",
+   "title": "Timber: Notes",
+   "description": "Hardwoods and softwoods, conversion, seasoning, properties, defects and preservation.",
+   "file": "bgcse/design-technology/03-timber.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Development Studies",
+   "topic": {
+    "number": 1,
+    "title": "The Concept of Development"
+   },
+   "type": "notes",
+   "title": "The Concept of Development: Notes",
+   "description": "What development means and how the world is divided into groups of countries.",
+   "file": "bgcse/development-studies/01-concept-of-development.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Development Studies",
+   "topic": {
+    "number": 2,
+    "title": "Measuring Development"
+   },
+   "type": "notes",
+   "title": "Measuring Development: Notes",
+   "description": "Economic and social indicators such as GDP, GNP, life expectancy, literacy and energy use.",
+   "file": "bgcse/development-studies/02-measuring-development.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Development Studies",
+   "topic": {
+    "number": 3,
+    "title": "Theories of Development"
+   },
+   "type": "notes",
+   "title": "Theories of Development: Notes",
+   "description": "Modernisation, dependency, sustainable development and alternative strategies.",
+   "file": "bgcse/development-studies/03-theories-of-development.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Geography",
    "topic": {
     "number": 1,
@@ -278,6 +422,42 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Literature in English",
+   "topic": {
+    "number": 1,
+    "title": "Studying Drama"
+   },
+   "type": "notes",
+   "title": "Studying Drama: Notes",
+   "description": "How to read, understand and write about a play: plot, character, themes and dramatic techniques.",
+   "file": "bgcse/literature/01-studying-drama.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Literature in English",
+   "topic": {
+    "number": 2,
+    "title": "Studying the Novel"
+   },
+   "type": "notes",
+   "title": "Studying the Novel: Notes",
+   "description": "Narrative voice, characterisation, structure, style and themes in prose fiction.",
+   "file": "bgcse/literature/02-studying-the-novel.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Literature in English",
+   "topic": {
+    "number": 3,
+    "title": "Studying Short Stories"
+   },
+   "type": "notes",
+   "title": "Studying Short Stories: Notes",
+   "description": "What makes a short story work, and how to analyse the stories in your set anthology.",
+   "file": "bgcse/literature/03-studying-short-stories.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Mathematics",
    "topic": {
     "number": 2,
@@ -335,6 +515,42 @@
    "title": "Mass, Weight and Centre of Mass: Notes",
    "description": "The difference between mass and weight, inertia, and what makes an object stable.",
    "file": "bgcse/physics/03-mass-weight-centre-of-mass.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Religious Education",
+   "topic": {
+    "number": 1,
+    "title": "The Nature and Role of Religion in Society"
+   },
+   "type": "notes",
+   "title": "The Nature and Role of Religion in Society: Notes",
+   "description": "What religion is, how it is defined, and the part it plays in society.",
+   "file": "bgcse/religious-education/01-nature-and-role-of-religion.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Religious Education",
+   "topic": {
+    "number": 2,
+    "title": "Dimensions of Religion"
+   },
+   "type": "notes",
+   "title": "Dimensions of Religion: Notes",
+   "description": "Ninian Smart's dimensions of religion and how they appear in different faiths.",
+   "file": "bgcse/religious-education/02-dimensions-of-religion.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Religious Education",
+   "topic": {
+    "number": 3,
+    "title": "Origins of Different Religions"
+   },
+   "type": "notes",
+   "title": "Origins of Different Religions: Notes",
+   "description": "The beginnings of Christianity, Islam, Sikhism and the Baha'i Faith, and why religions multiply in Botswana.",
+   "file": "bgcse/religious-education/03-origins-of-religions.pdf"
   },
   {
    "level": "BGCSE",
