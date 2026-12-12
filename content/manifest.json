@@ -26,6 +26,42 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Accounting",
+   "topic": {
+    "number": 1,
+    "title": "Introduction to Accounting"
+   },
+   "type": "notes",
+   "title": "Introduction to Accounting: Notes",
+   "description": "What accounting is, who uses accounting information, and the key concepts behind it.",
+   "file": "bgcse/accounting/01-introduction-to-accounting.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Accounting",
+   "topic": {
+    "number": 2,
+    "title": "The Accounting Equation"
+   },
+   "type": "notes",
+   "title": "The Accounting Equation: Notes",
+   "description": "Assets, liabilities and capital, and how business transactions change them.",
+   "file": "bgcse/accounting/02-the-accounting-equation.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Accounting",
+   "topic": {
+    "number": 3,
+    "title": "The Double Entry System"
+   },
+   "type": "notes",
+   "title": "The Double Entry System: Notes",
+   "description": "The dual concept and the debit and credit rules for recording transactions in accounts.",
+   "file": "bgcse/accounting/03-the-double-entry-system.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Biology",
    "topic": {
     "number": 1,
@@ -62,6 +98,42 @@
   },
   {
    "level": "BGCSE",
+   "subject": "Business Studies",
+   "topic": {
+    "number": 1,
+    "title": "The Economic Problem"
+   },
+   "type": "notes",
+   "title": "The Economic Problem: Notes",
+   "description": "Needs, wants, scarcity, choice and opportunity cost.",
+   "file": "bgcse/business-studies/01-the-economic-problem.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Business Studies",
+   "topic": {
+    "number": 2,
+    "title": "Types of Economic Systems"
+   },
+   "type": "notes",
+   "title": "Types of Economic Systems: Notes",
+   "description": "Planned, free-market and mixed economies, with their strengths and weaknesses.",
+   "file": "bgcse/business-studies/02-types-of-economic-systems.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Business Studies",
+   "topic": {
+    "number": 3,
+    "title": "Specialisation and Division of Labour"
+   },
+   "type": "notes",
+   "title": "Specialisation and Division of Labour: Notes",
+   "description": "Why workers, regions and nations focus on what they do best, and the effects of doing so.",
+   "file": "bgcse/business-studies/03-specialisation-and-division-of-labour.pdf"
+  },
+  {
+   "level": "BGCSE",
    "subject": "Chemistry",
    "topic": {
     "number": 1,
@@ -95,6 +167,114 @@
    "title": "The Periodic Table: Notes",
    "description": "How elements are arranged, and the patterns in Group I, Group VII, the transition metals and the noble gases.",
    "file": "bgcse/chemistry/03-the-periodic-table.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Commerce",
+   "topic": {
+    "number": 1,
+    "title": "Needs, Wants and Production"
+   },
+   "type": "notes",
+   "title": "Needs, Wants and Production: Notes",
+   "description": "How people satisfy their needs and wants through production.",
+   "file": "bgcse/commerce/01-needs-wants-and-production.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Commerce",
+   "topic": {
+    "number": 2,
+    "title": "Specialisation and Commerce"
+   },
+   "type": "notes",
+   "title": "Specialisation and Commerce: Notes",
+   "description": "Why people and countries specialise, and how commerce links production to consumers.",
+   "file": "bgcse/commerce/02-specialisation-and-commerce.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Commerce",
+   "topic": {
+    "number": 3,
+    "title": "Types of Retailers"
+   },
+   "type": "notes",
+   "title": "Types of Retailers: Notes",
+   "description": "Small-scale and large-scale retailers, their features, advantages and disadvantages.",
+   "file": "bgcse/commerce/03-types-of-retailers.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Geography",
+   "topic": {
+    "number": 1,
+    "title": "Research Skills"
+   },
+   "type": "notes",
+   "title": "Research Skills: Notes",
+   "description": "How to plan a geographical investigation, collect data, and present your findings.",
+   "file": "bgcse/geography/01-research-skills.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Geography",
+   "topic": {
+    "number": 2,
+    "title": "Map Reading Skills"
+   },
+   "type": "notes",
+   "title": "Map Reading Skills: Notes",
+   "description": "Scale, direction, grid references, contours, and time calculations.",
+   "file": "bgcse/geography/02-map-reading-skills.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Geography",
+   "topic": {
+    "number": 3,
+    "title": "The Earth's Structure"
+   },
+   "type": "notes",
+   "title": "The Earth's Structure: Notes",
+   "description": "The layers of the Earth, plate tectonics, and how earthquakes and volcanoes form.",
+   "file": "bgcse/geography/03-the-earths-structure.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "History",
+   "topic": {
+    "number": 1,
+    "title": "Sources of History"
+   },
+   "type": "notes",
+   "title": "Sources of History: Notes",
+   "description": "What history is, the main types of sources, and how historians judge whether a source can be trusted.",
+   "file": "bgcse/history/01-sources-of-history.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "History",
+   "topic": {
+    "number": 2,
+    "title": "Origins of Humankind"
+   },
+   "type": "notes",
+   "title": "Origins of Humankind: Notes",
+   "description": "Different explanations for where humans came from and how they spread from Africa.",
+   "file": "bgcse/history/02-origins-of-humankind.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "History",
+   "topic": {
+    "number": 3,
+    "title": "From Stone Age to Iron Age in Southern Africa"
+   },
+   "type": "notes",
+   "title": "From Stone Age to Iron Age in Southern Africa: Notes",
+   "description": "How foragers became farmers and metalworkers, and how archaeologists know.",
+   "file": "bgcse/history/03-stone-age-to-iron-age-in-southern-africa.pdf"
   },
   {
    "level": "BGCSE",
@@ -227,6 +407,42 @@
    "title": "Mass and Weight: Notes",
    "description": "The difference between mass and weight, and what inertia is.",
    "file": "bgcse/science-single/03-mass-and-weight.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Social Studies",
+   "topic": {
+    "number": 1,
+    "title": "Nature and Scope of Social Studies"
+   },
+   "type": "notes",
+   "title": "Nature and Scope of Social Studies: Notes",
+   "description": "What Social Studies is, what it covers, and why it matters in Botswana.",
+   "file": "bgcse/social-studies/01-nature-and-scope-of-social-studies.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Social Studies",
+   "topic": {
+    "number": 2,
+    "title": "Research Methods"
+   },
+   "type": "notes",
+   "title": "Research Methods: Notes",
+   "description": "Quantitative and qualitative methods, collecting and presenting data, and writing a research report.",
+   "file": "bgcse/social-studies/02-research-methods.pdf"
+  },
+  {
+   "level": "BGCSE",
+   "subject": "Social Studies",
+   "topic": {
+    "number": 3,
+    "title": "Environmental Concepts and Concerns"
+   },
+   "type": "notes",
+   "title": "Environmental Concepts and Concerns: Notes",
+   "description": "Types of environment, how people damage it, and how it can be protected.",
+   "file": "bgcse/social-studies/03-environmental-concepts-and-concerns.pdf"
   }
  ]
 }
